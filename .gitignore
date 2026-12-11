@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Generated artefacts (regenerate with `python -m ontology.build_ontology`)
+# Kept in the repository on purpose: O_B.ttl and O_B.json are supplementary
+# material. Uncomment if you prefer to generate them at build time.
+# ontology/O_B.ttl
+# ontology/O_B.json
+
+# Local data and secrets — never commit these
+data/raw/
+data/bridge/
+data/benchmark/
+*.ifc
+*.ifczip
+.env
+.env.*
+secrets/
+api_keys.txt
+
+# Run outputs
+runs/
+outputs/
+logs/
+*.log
+checkpoints/

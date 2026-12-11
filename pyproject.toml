@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bridgedualrag"
+version = "1.0.0"
+description = "BIM-grounded dual-tree multimodal RAG for bridge operation and maintenance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Xuetong Li" }, { name = "Dalei Wang", email = "wangdalei@tongji.edu.cn" }]
+keywords = [
+  "retrieval-augmented generation",
+  "bridge operation and maintenance",
+  "building information modeling",
+  "multimodal knowledge graph",
+]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+# The core has no runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+ifc = ["ifcopenshell>=0.8.0"]
+config = ["pyyaml>=6.0"]
+numeric = ["numpy>=1.24"]
+graph = ["neo4j>=5.12"]
+llm = ["openai>=1.30", "dashscope>=1.20"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+all = [
+  "ifcopenshell>=0.8.0", "pyyaml>=6.0", "numpy>=1.24",
+  "neo4j>=5.12", "openai>=1.30", "dashscope>=1.20",
+]
+
+[project.urls]
+Homepage = "https://github.com/<org>/BridgeDualRAG"
+
+[tool.setuptools]
+packages = [
+  "ontology", "bpt", "dst", "mmkg", "ohca", "retrieval", "evaluation",
+]
+
+[tool.setuptools.package-data]
+ontology = ["*.json", "*.ttl"]
+bpt = ["*.json"]
+mmkg = ["prompts_zh/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]

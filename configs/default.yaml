@@ -1,0 +1,91 @@
+# Hyperparameters for BridgeDualRAG.
+#
+# The values below are the DEFAULTS OF THIS CODEBASE. The values actually used
+# in the paper are reported in the hyperparameter table of Section 4.1.4; set
+# them here before reproducing the reported numbers.
+#
+# All thresholds were selected by grid search on the validation set only
+# (Section 4.1.1.2). The test set was never used for tuning.
+
+seed: 20261211
+n_seeds: 3                      # independent runs for LLM-dependent stages
+
+# ---------------------------------------------------------------- dual trees
+dst:
+  parser: deepseek-ocr-2        # shared by every method under comparison
+  msl_min_content_chars: 40
+
+bpt:
+  ifc_schema: IFC4X3
+  # LocCode level 4 (carriageway side): elements within +-tolerance of the
+  # alignment centreline, or in the median, get a null level and are routed
+  # to the exception pool. The side is never inferred from semantic similarity.
+  side_null_tolerance_m: 0.5
+
+# ------------------------------------------------------------------- OHCA
+ohca:
+  # Stage 0
+  theta_intra: 0.85             # intra-MSL cross-modal merge threshold
+  # Stage 1 (Eq. 12)
+  tau_high: 0.88                # precise anchoring threshold
+  tau_low: 0.65                 # fuzzy anchoring threshold
+  uniqueness_margin: 0.05       # gap between top-1 and top-2 candidates
+  min_levels_for_fuzzy: 2
+  level_weights: [1.0, 0.9, 0.9, 0.8, 1.0, 0.9, 0.6]   # w_k, Eq. (12)
+  # Stage 2 (Eq. 13) — coefficients sum to 1.00 within each entity type
+  fusion_coefficients:
+    StructuralComponent: {alpha: 0.35, beta: 0.25, gamma: 0.00, delta: 0.40}
+    Defect:              {alpha: 0.25, beta: 0.20, gamma: 0.35, delta: 0.20}
+    InspectionMetric:    {alpha: 0.25, beta: 0.20, gamma: 0.35, delta: 0.20}
+    AuxiliaryEntity:     {alpha: 0.60, beta: 0.40, gamma: 0.00, delta: 0.00}
+  fusion_thresholds:
+    structural: 0.80
+    defect: 0.80
+    metric: 0.80
+    auxiliary: 0.75
+
+# --------------------------------------------------------------- retrieval
+retrieval:
+  top_k_s: 10                   # semantic-stream MSL recall depth
+  tau_sem: 0.60                 # entity routing threshold, Eq. (17)
+  tau_loc: 0.65                 # minimum Eq. (12) score for a located node
+  h: 3                          # hop limit of Eq. (20)
+  min_hops: 2
+  top_m: 8                      # core reasoning paths
+  top_n: 12                     # core evidence units
+
+# --------------------------------------------------------------- generation
+generation:
+  backbone: Qwen3-14B           # shared by every method under comparison
+  temperature: 0.1
+  top_p: 0.85
+  max_output_tokens: 2048
+
+# --------------------------------------------------------------- extraction
+extraction:
+  llm: Qwen3-Max
+  vlm: Qwen3-VL-8B
+  embedding: Qwen3-Embedding-8B
+  reranker: Qwen3-Reranker-8B
+
+# ------------------------------------------------------------------ judging
+judge:
+  llm_judge: GLM-5.2
+  llm_dimensions: [J_comp, J_relv, J_faith]
+  expert_dimensions: [J_reason, J_spatial, J_prac]
+  llm_repeats: 3                # each sample scored three times, mean adopted
+  expert_cross_review: 0.20     # fraction cross-reviewed by all three
+  icc_form: ICC(2,k)
+
+# ------------------------------------------------------------- evaluation
+evaluation:
+  recall_k:
+    factual: 5
+    reasoning: 10
+  precision_k: 5
+  bootstrap_resamples: 10000
+  confidence: 0.95
+  multiple_comparison: holm-bonferroni
+  kw_f1:
+    segmenter: jieba
+    domain_dictionary_terms: 2340

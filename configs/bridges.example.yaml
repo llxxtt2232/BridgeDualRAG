@@ -1,0 +1,41 @@
+# Per-bridge configuration. Copy and fill for each bridge.
+#
+# The IFC model must be IFC4x3-compliant and its element numbering must match
+# the inspection records. Where the two conventions differ, an alignment table
+# is required and its cost must be reported (see DATA_AVAILABILITY.md).
+
+bridges:
+  - id: B1
+    name_zh: 悬索桥
+    total_length_m: 1490
+    ifc_path: data/bridge/B1.ifc
+    documents_dir: data/bridge/B1/docs
+    # alignment used to compute the lateral offset and the level-4 side
+    alignment:
+      point: [0.0, 0.0, 0.0]
+      direction: [1.0, 0.0, 0.0]
+    deck_z: 0.0
+    ground_z: -60.0
+    # maps IfcBridgePart names to (system_group, system_code)
+    system_map:
+      上部结构: [superstructure, SG]
+      主梁系统: [superstructure, SG]
+      桥面板系统: [superstructure, DS]
+      横隔板系统: [superstructure, DP]
+      主缆系统: [superstructure, MC]
+      吊杆系统: [superstructure, SU]
+      加劲梁系统: [superstructure, ST]
+      下部结构: [substructure, PA]
+      墩台系统: [substructure, PA]
+      基础系统: [substructure, FD]
+      支座系统: [bearing, BR]
+      桥面系: [deck, PV]
+      伸缩缝系统: [deck, EJ]
+      栏杆护栏系统: [auxiliary, RL]
+      排水系统: [auxiliary, DR]
+    # whether the model numbering follows the inspection-report convention
+    numbering_follows_reports: true
+    modelling:
+      lod: "300-350"
+      geometry_tolerance_mm: 20
+      person_days: 28

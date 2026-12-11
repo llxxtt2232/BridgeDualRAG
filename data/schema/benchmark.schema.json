@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bridgedualrag.org/schema/benchmark.schema.json",
+  "title": "BridgeM-MmD benchmark record",
+  "description": "Field layout a substitute benchmark must satisfy for the released evaluation code to apply to it unchanged. The benchmark itself is not released (see DATA_AVAILABILITY.md).",
+  "type": "object",
+  "required": [
+    "qid",
+    "task",
+    "question",
+    "gold_answer",
+    "gold_evidence",
+    "target_loccodes"
+  ],
+  "properties": {
+    "qid": {
+      "type": "string",
+      "description": "Unique question identifier"
+    },
+    "task": {
+      "type": "string",
+      "enum": [
+        "S-F",
+        "S-R",
+        "P-F",
+        "P-R",
+        "H-F",
+        "H-R"
+      ],
+      "description": "Cognitive dimension x task form (Table 3)"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "validation",
+        "test"
+      ],
+      "description": "Test questions are held out; validation is for tuning only"
+    },
+    "bridge_id": {
+      "type": "string",
+      "description": "Pseudonymised bridge identifier"
+    },
+    "question": {
+      "type": "string",
+      "description": "Query text, in the corpus language"
+    },
+    "gold_answer": {
+      "type": "string",
+      "description": "Gold-standard answer"
+    },
+    "gold_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fixed at annotation time; used by Kw-F1"
+    },
+    "gold_evidence": {
+      "type": "array",
+      "description": "Atomic multimodal provenance list",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_id",
+          "modality"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "text",
+              "table",
+              "image"
+            ]
+          },
+          "document": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "char_start": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "char_end": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "row_header": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "col_header": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "figure_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spatial_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Component identity as written in the source record; this document-level label is what PP@5 is scored against, independently of any system's LocCode assignment"
+          }
+        }
+      }
+    },
+    "target_loccodes": {
+      "type": "array",
+      "description": "Target component LocCodes (seven levels, null for unresolved)",
+      "items": {
+        "type": "array",
+        "minItems": 7,
+        "maxItems": 7,
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reasoning_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Explicit reasoning steps"
+    },
+    "annotation": {
+      "type": "object",
+      "description": "Annotation provenance",
+      "properties": {
+        "annotator_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adjudicated": {
+          "type": "boolean"
+        },
+        "adjudicator_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

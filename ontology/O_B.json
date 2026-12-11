@@ -1,0 +1,3994 @@
+{
+  "ontology": "O_B",
+  "title": "Bridge operation and maintenance domain ontology",
+  "base": "https://bridgedualrag.org/ontology/O_B#",
+  "counts": {
+    "top_level_classes": 4,
+    "structural_systems": 15,
+    "component_categories": 378,
+    "subelements": 18,
+    "defect_types": 20,
+    "metric_types": 18,
+    "auxiliary_types": 8,
+    "relations": 19
+  },
+  "top_level_classes": [
+    {
+      "id": "StructuralComponent",
+      "zh": "结构构件",
+      "comment": "A physical member of the bridge that carries or transfers load and has a stable position-and-function identity across inspection batches."
+    },
+    {
+      "id": "Defect",
+      "zh": "病害",
+      "comment": "A time-dependent observation of deterioration attached to a host structural component; never merged across inspection batches."
+    },
+    {
+      "id": "InspectionMetric",
+      "zh": "检测指标",
+      "comment": "A quantitative measurement or graded evaluation attached to a host component and to a specific inspection batch."
+    },
+    {
+      "id": "AuxiliaryEntity",
+      "zh": "辅助实体",
+      "comment": "An entity with no physical identity (inspection method, maintenance measure, specification clause, replacement record); not spatially anchored."
+    }
+  ],
+  "system_groups": [
+    {
+      "id": "superstructure",
+      "zh": "上部结构"
+    },
+    {
+      "id": "substructure",
+      "zh": "下部结构"
+    },
+    {
+      "id": "bearing",
+      "zh": "支座系统"
+    },
+    {
+      "id": "deck",
+      "zh": "桥面系"
+    },
+    {
+      "id": "auxiliary",
+      "zh": "附属设施"
+    }
+  ],
+  "structural_systems": [
+    {
+      "code": "SG",
+      "zh": "主梁系统",
+      "en": "main_girder_system",
+      "group": "superstructure",
+      "n_categories": 34
+    },
+    {
+      "code": "DS",
+      "zh": "桥面板系统",
+      "en": "deck_slab_system",
+      "group": "superstructure",
+      "n_categories": 18
+    },
+    {
+      "code": "DP",
+      "zh": "横隔板系统",
+      "en": "diaphragm_system",
+      "group": "superstructure",
+      "n_categories": 14
+    },
+    {
+      "code": "AR",
+      "zh": "拱肋系统",
+      "en": "arch_rib_system",
+      "group": "superstructure",
+      "n_categories": 26
+    },
+    {
+      "code": "SC",
+      "zh": "斜拉索系统",
+      "en": "stay_cable_system",
+      "group": "superstructure",
+      "n_categories": 22
+    },
+    {
+      "code": "MC",
+      "zh": "主缆系统",
+      "en": "main_cable_system",
+      "group": "superstructure",
+      "n_categories": 20
+    },
+    {
+      "code": "SU",
+      "zh": "吊杆系统",
+      "en": "suspender_system",
+      "group": "superstructure",
+      "n_categories": 18
+    },
+    {
+      "code": "ST",
+      "zh": "加劲梁系统",
+      "en": "stiffening_girder_system",
+      "group": "superstructure",
+      "n_categories": 24
+    },
+    {
+      "code": "PA",
+      "zh": "墩台系统",
+      "en": "pier_abutment_system",
+      "group": "substructure",
+      "n_categories": 36
+    },
+    {
+      "code": "FD",
+      "zh": "基础系统",
+      "en": "foundation_system",
+      "group": "substructure",
+      "n_categories": 30
+    },
+    {
+      "code": "BR",
+      "zh": "支座系统",
+      "en": "bearing_system",
+      "group": "bearing",
+      "n_categories": 32
+    },
+    {
+      "code": "PV",
+      "zh": "桥面铺装系统",
+      "en": "deck_pavement_system",
+      "group": "deck",
+      "n_categories": 22
+    },
+    {
+      "code": "EJ",
+      "zh": "伸缩缝系统",
+      "en": "expansion_joint_system",
+      "group": "deck",
+      "n_categories": 24
+    },
+    {
+      "code": "RL",
+      "zh": "栏杆护栏系统",
+      "en": "railing_system",
+      "group": "auxiliary",
+      "n_categories": 26
+    },
+    {
+      "code": "DR",
+      "zh": "排水系统",
+      "en": "drainage_system",
+      "group": "auxiliary",
+      "n_categories": 32
+    }
+  ],
+  "component_categories": [
+    {
+      "id": "SG:steel_box_girder_single_cell",
+      "zh": "钢箱梁-单箱单室",
+      "en": "steel_box_girder_single_cell",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_twin_cell",
+      "zh": "钢箱梁-单箱双室",
+      "en": "steel_box_girder_twin_cell",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_multi_cell",
+      "zh": "钢箱梁-单箱多室",
+      "en": "steel_box_girder_multi_cell",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_twin_box",
+      "zh": "钢箱梁-双箱单室",
+      "en": "steel_box_girder_twin_box",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_multi_box",
+      "zh": "钢箱梁-多箱多室",
+      "en": "steel_box_girder_multi_box",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_streamlined",
+      "zh": "钢箱梁-扁平流线型",
+      "en": "steel_box_girder_streamlined",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_inverted_trapezoid",
+      "zh": "钢箱梁-倒梯形",
+      "en": "steel_box_girder_inverted_trapezoid",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_girder_with_fairing",
+      "zh": "钢箱梁-带风嘴",
+      "en": "steel_box_girder_with_fairing",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_truss_girder_warren",
+      "zh": "钢桁梁-华伦式",
+      "en": "steel_truss_girder_warren",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_truss_girder_pratt",
+      "zh": "钢桁梁-普拉特式",
+      "en": "steel_truss_girder_pratt",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_truss_girder_howe",
+      "zh": "钢桁梁-豪式",
+      "en": "steel_truss_girder_howe",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_truss_girder_subdivided",
+      "zh": "钢桁梁-再分式",
+      "en": "steel_truss_girder_subdivided",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_single_cell",
+      "zh": "混凝土箱梁-单箱单室",
+      "en": "concrete_box_girder_single_cell",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_multi_cell",
+      "zh": "混凝土箱梁-单箱多室",
+      "en": "concrete_box_girder_multi_cell",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_multi_box",
+      "zh": "混凝土箱梁-多箱多室",
+      "en": "concrete_box_girder_multi_box",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_variable_depth",
+      "zh": "混凝土箱梁-变高度",
+      "en": "concrete_box_girder_variable_depth",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_segmental",
+      "zh": "混凝土箱梁-节段拼装",
+      "en": "concrete_box_girder_segmental",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_box_girder_cast_in_place",
+      "zh": "混凝土箱梁-整体浇筑",
+      "en": "concrete_box_girder_cast_in_place",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_t_girder_constant_section",
+      "zh": "混凝土T梁-等截面",
+      "en": "concrete_t_girder_constant_section",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_t_girder_variable_section",
+      "zh": "混凝土T梁-变截面",
+      "en": "concrete_t_girder_variable_section",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_t_girder_with_haunch",
+      "zh": "混凝土T梁-带马蹄",
+      "en": "concrete_t_girder_with_haunch",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_t_girder_precast",
+      "zh": "混凝土T梁-预制",
+      "en": "concrete_t_girder_precast",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_hollow_slab_pre_tensioned",
+      "zh": "混凝土空心板-先张法",
+      "en": "concrete_hollow_slab_pre_tensioned",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_hollow_slab_post_tensioned",
+      "zh": "混凝土空心板-后张法",
+      "en": "concrete_hollow_slab_post_tensioned",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_solid_slab",
+      "zh": "混凝土实心板",
+      "en": "concrete_solid_slab",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:concrete_special_slab",
+      "zh": "混凝土异形板",
+      "en": "concrete_special_slab",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:composite_girder_steel_box",
+      "zh": "钢-混组合梁-钢箱组合",
+      "en": "composite_girder_steel_box",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:composite_girder_steel_truss",
+      "zh": "钢-混组合梁-钢桁组合",
+      "en": "composite_girder_steel_truss",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:composite_girder_steel_plate",
+      "zh": "钢-混组合梁-钢板梁组合",
+      "en": "composite_girder_steel_plate",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:composite_girder_steel_channel",
+      "zh": "钢-混组合梁-钢槽梁组合",
+      "en": "composite_girder_steel_channel",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:corrugated_web_box_girder",
+      "zh": "波形钢腹板箱梁",
+      "en": "corrugated_web_box_girder",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_channel_girder",
+      "zh": "钢槽梁",
+      "en": "steel_channel_girder",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_i_girder",
+      "zh": "钢工字梁",
+      "en": "steel_i_girder",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SG:steel_box_truss_composite_girder",
+      "zh": "钢箱桁组合梁",
+      "en": "steel_box_truss_composite_girder",
+      "system": "SG",
+      "system_zh": "主梁系统",
+      "system_en": "main_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:precast_deck_slab_pre_tensioned",
+      "zh": "预制混凝土桥面板-先张法",
+      "en": "precast_deck_slab_pre_tensioned",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:precast_deck_slab_post_tensioned",
+      "zh": "预制混凝土桥面板-后张法",
+      "en": "precast_deck_slab_post_tensioned",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:cast_in_place_deck_slab",
+      "zh": "现浇混凝土桥面板",
+      "en": "cast_in_place_deck_slab",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:orthotropic_steel_deck",
+      "zh": "钢桥面板-正交异性",
+      "en": "orthotropic_steel_deck",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:steel_deck_with_u_rib",
+      "zh": "钢桥面板-带U肋",
+      "en": "steel_deck_with_u_rib",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:steel_deck_with_plate_rib",
+      "zh": "钢桥面板-带板肋",
+      "en": "steel_deck_with_plate_rib",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:steel_deck_with_closed_rib",
+      "zh": "钢桥面板-带闭口肋",
+      "en": "steel_deck_with_closed_rib",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:composite_deck_steel_concrete",
+      "zh": "组合桥面板-钢-混",
+      "en": "composite_deck_steel_concrete",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:composite_deck_truss_concrete",
+      "zh": "组合桥面板-钢桁-混",
+      "en": "composite_deck_truss_concrete",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_cantilever",
+      "zh": "桥面板-悬臂板",
+      "en": "deck_slab_cantilever",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_inner",
+      "zh": "桥面板-内侧板",
+      "en": "deck_slab_inner",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_wet_joint",
+      "zh": "桥面板-湿接缝",
+      "en": "deck_slab_wet_joint",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_longitudinal_joint",
+      "zh": "桥面板-纵向接缝",
+      "en": "deck_slab_longitudinal_joint",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_transverse_joint",
+      "zh": "桥面板-横向接缝",
+      "en": "deck_slab_transverse_joint",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_shear_key",
+      "zh": "桥面板-剪力键",
+      "en": "deck_slab_shear_key",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_tendon",
+      "zh": "桥面板-预应力束",
+      "en": "deck_slab_tendon",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_temporary_support_segment",
+      "zh": "桥面板-临时支撑段",
+      "en": "deck_slab_temporary_support_segment",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DS:deck_slab_closure_segment",
+      "zh": "桥面板-合龙段",
+      "en": "deck_slab_closure_segment",
+      "system": "DS",
+      "system_zh": "桥面板系统",
+      "system_en": "deck_slab_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:steel_diaphragm_solid_web",
+      "zh": "钢横隔板-实腹式",
+      "en": "steel_diaphragm_solid_web",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:steel_diaphragm_truss",
+      "zh": "钢横隔板-桁架式",
+      "en": "steel_diaphragm_truss",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:steel_diaphragm_frame",
+      "zh": "钢横隔板-框架式",
+      "en": "steel_diaphragm_frame",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:concrete_diaphragm_solid",
+      "zh": "混凝土横隔板-实心",
+      "en": "concrete_diaphragm_solid",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:concrete_diaphragm_hollow",
+      "zh": "混凝土横隔板-空心",
+      "en": "concrete_diaphragm_hollow",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_end_cross_beam",
+      "zh": "横隔板-端横梁",
+      "en": "diaphragm_end_cross_beam",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_intermediate_cross_beam",
+      "zh": "横隔板-中横梁",
+      "en": "diaphragm_intermediate_cross_beam",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_support",
+      "zh": "横隔板-支点横隔板",
+      "en": "diaphragm_support",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_midspan",
+      "zh": "横隔板-跨中横隔板",
+      "en": "diaphragm_midspan",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_stiffener",
+      "zh": "横隔板-加劲肋",
+      "en": "diaphragm_stiffener",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_splice_plate",
+      "zh": "横隔板-连接板",
+      "en": "diaphragm_splice_plate",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_joint_plate",
+      "zh": "横隔板-拼接板",
+      "en": "diaphragm_joint_plate",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_inspection_opening",
+      "zh": "横隔板-检修孔",
+      "en": "diaphragm_inspection_opening",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "DP:diaphragm_manhole",
+      "zh": "横隔板-过人孔",
+      "en": "diaphragm_manhole",
+      "system": "DP",
+      "system_zh": "横隔板系统",
+      "system_en": "diaphragm_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:concrete_arch_rib_box",
+      "zh": "混凝土拱肋-箱形",
+      "en": "concrete_arch_rib_box",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:concrete_arch_rib_rectangular",
+      "zh": "混凝土拱肋-矩形",
+      "en": "concrete_arch_rib_rectangular",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:concrete_arch_rib_i_section",
+      "zh": "混凝土拱肋-工字形",
+      "en": "concrete_arch_rib_i_section",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:steel_arch_rib_box",
+      "zh": "钢拱肋-箱形",
+      "en": "steel_arch_rib_box",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:steel_arch_rib_circular_tube",
+      "zh": "钢拱肋-圆管",
+      "en": "steel_arch_rib_circular_tube",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:steel_arch_rib_dumbbell",
+      "zh": "钢拱肋-哑铃形",
+      "en": "steel_arch_rib_dumbbell",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:steel_arch_rib_truss",
+      "zh": "钢拱肋-桁架式",
+      "en": "steel_arch_rib_truss",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:cfst_arch_rib_single_tube",
+      "zh": "钢管混凝土拱肋-单管",
+      "en": "cfst_arch_rib_single_tube",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:cfst_arch_rib_dumbbell",
+      "zh": "钢管混凝土拱肋-哑铃形",
+      "en": "cfst_arch_rib_dumbbell",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:cfst_arch_rib_truss",
+      "zh": "钢管混凝土拱肋-桁架",
+      "en": "cfst_arch_rib_truss",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_top_chord",
+      "zh": "拱肋-上弦杆",
+      "en": "arch_rib_top_chord",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_bottom_chord",
+      "zh": "拱肋-下弦杆",
+      "en": "arch_rib_bottom_chord",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_web_member",
+      "zh": "拱肋-腹杆",
+      "en": "arch_rib_web_member",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_lateral_bracing",
+      "zh": "拱肋-平联",
+      "en": "arch_rib_lateral_bracing",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_cross_brace",
+      "zh": "拱肋-横撑",
+      "en": "arch_rib_cross_brace",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_k_brace",
+      "zh": "拱肋-K形撑",
+      "en": "arch_rib_k_brace",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_x_brace",
+      "zh": "拱肋-米字撑",
+      "en": "arch_rib_x_brace",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_springing",
+      "zh": "拱肋-拱脚",
+      "en": "arch_rib_springing",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_crown",
+      "zh": "拱肋-拱顶",
+      "en": "arch_rib_crown",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_variable_section_segment",
+      "zh": "拱肋-变截面段",
+      "en": "arch_rib_variable_section_segment",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_segment_joint",
+      "zh": "拱肋-节段接头",
+      "en": "arch_rib_segment_joint",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_flange_joint",
+      "zh": "拱肋-法兰接头",
+      "en": "arch_rib_flange_joint",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_welded_joint",
+      "zh": "拱肋-焊接接头",
+      "en": "arch_rib_welded_joint",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_bolted_joint",
+      "zh": "拱肋-栓接接头",
+      "en": "arch_rib_bolted_joint",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_wind_brace",
+      "zh": "拱肋-风撑",
+      "en": "arch_rib_wind_brace",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "AR:arch_rib_suspension_point",
+      "zh": "拱肋-吊点",
+      "en": "arch_rib_suspension_point",
+      "system": "AR",
+      "system_zh": "拱肋系统",
+      "system_en": "arch_rib_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_parallel_wire",
+      "zh": "斜拉索-平行钢丝",
+      "en": "stay_cable_parallel_wire",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_parallel_strand",
+      "zh": "斜拉索-平行钢绞线",
+      "en": "stay_cable_parallel_strand",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_multi_strand_anchor",
+      "zh": "斜拉索-钢绞线群锚",
+      "en": "stay_cable_multi_strand_anchor",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_single_strand",
+      "zh": "斜拉索-单根钢绞线",
+      "en": "stay_cable_single_strand",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_wire_rope",
+      "zh": "斜拉索-钢丝绳",
+      "en": "stay_cable_wire_rope",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_fan_arrangement",
+      "zh": "斜拉索-扇形布置",
+      "en": "stay_cable_fan_arrangement",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_harp_arrangement",
+      "zh": "斜拉索-竖琴形布置",
+      "en": "stay_cable_harp_arrangement",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_radial_arrangement",
+      "zh": "斜拉索-辐射形布置",
+      "en": "stay_cable_radial_arrangement",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_spatial_double_plane",
+      "zh": "斜拉索-空间双索面",
+      "en": "stay_cable_spatial_double_plane",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_spatial_single_plane",
+      "zh": "斜拉索-空间单索面",
+      "en": "stay_cable_spatial_single_plane",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_planar_double_plane",
+      "zh": "斜拉索-平面双索面",
+      "en": "stay_cable_planar_double_plane",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_central_plane",
+      "zh": "斜拉索-中央索面",
+      "en": "stay_cable_central_plane",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_upper_anchor_head",
+      "zh": "斜拉索-上锚头",
+      "en": "stay_cable_upper_anchor_head",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_lower_anchor_head",
+      "zh": "斜拉索-下锚头",
+      "en": "stay_cable_lower_anchor_head",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_anchorage_zone",
+      "zh": "斜拉索-锚固段",
+      "en": "stay_cable_anchorage_zone",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_free_length",
+      "zh": "斜拉索-自由段",
+      "en": "stay_cable_free_length",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_guide_pipe",
+      "zh": "斜拉索-索导管",
+      "en": "stay_cable_guide_pipe",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_damper",
+      "zh": "斜拉索-减振器",
+      "en": "stay_cable_damper",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_viscous_damper",
+      "zh": "斜拉索-阻尼器",
+      "en": "stay_cable_viscous_damper",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_force_sensor",
+      "zh": "斜拉索-索力传感器",
+      "en": "stay_cable_force_sensor",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_sheath",
+      "zh": "斜拉索-护套",
+      "en": "stay_cable_sheath",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SC:stay_cable_waterproof_cover",
+      "zh": "斜拉索-防水罩",
+      "en": "stay_cable_waterproof_cover",
+      "system": "SC",
+      "system_zh": "斜拉索系统",
+      "system_en": "stay_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_parallel_wire_bundle",
+      "zh": "主缆-平行钢丝束",
+      "en": "main_cable_parallel_wire_bundle",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_ppw_strand",
+      "zh": "主缆-预制平行钢丝索股",
+      "en": "main_cable_ppw_strand",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_aerial_spinning",
+      "zh": "主缆-空中纺丝法",
+      "en": "main_cable_aerial_spinning",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_single_wire",
+      "zh": "主缆-单根钢丝",
+      "en": "main_cable_single_wire",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_strand",
+      "zh": "主缆-索股",
+      "en": "main_cable_strand",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_anchor_span_strand",
+      "zh": "主缆-锚跨索股",
+      "en": "main_cable_anchor_span_strand",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_splay_saddle_segment",
+      "zh": "主缆-散索鞍段",
+      "en": "main_cable_splay_saddle_segment",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_clamp",
+      "zh": "主缆-索夹",
+      "en": "main_cable_clamp",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_clamp_saddle",
+      "zh": "主缆-索夹-骑跨式",
+      "en": "main_cable_clamp_saddle",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_clamp_pinned",
+      "zh": "主缆-索夹-销接式",
+      "en": "main_cable_clamp_pinned",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_tower_saddle",
+      "zh": "主缆-主索鞍",
+      "en": "main_cable_tower_saddle",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_splay_saddle",
+      "zh": "主缆-散索鞍",
+      "en": "main_cable_splay_saddle",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_anchorage_system",
+      "zh": "主缆-锚碇锚固系统",
+      "en": "main_cable_anchorage_system",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_anchor_rod",
+      "zh": "主缆-锚杆",
+      "en": "main_cable_anchor_rod",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_anchor_block",
+      "zh": "主缆-锚固块",
+      "en": "main_cable_anchor_block",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_wrapping_wire",
+      "zh": "主缆-防护缠丝",
+      "en": "main_cable_wrapping_wire",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_dehumidification",
+      "zh": "主缆-除湿系统",
+      "en": "main_cable_dehumidification",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_inspection_walkway",
+      "zh": "主缆-检修步道",
+      "en": "main_cable_inspection_walkway",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_hand_rope",
+      "zh": "主缆-扶手绳",
+      "en": "main_cable_hand_rope",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "MC:main_cable_wrapping_protection_layer",
+      "zh": "主缆-缠丝防护层",
+      "en": "main_cable_wrapping_protection_layer",
+      "system": "MC",
+      "system_zh": "主缆系统",
+      "system_en": "main_cable_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_parallel_wire",
+      "zh": "吊杆-平行钢丝",
+      "en": "suspender_parallel_wire",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_strand",
+      "zh": "吊杆-钢绞线",
+      "en": "suspender_strand",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_wire_rope",
+      "zh": "吊杆-钢丝绳",
+      "en": "suspender_wire_rope",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_rigid",
+      "zh": "吊杆-刚性吊杆",
+      "en": "suspender_rigid",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_flexible",
+      "zh": "吊杆-柔性吊杆",
+      "en": "suspender_flexible",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_upper_anchor_head",
+      "zh": "吊杆-上端锚头",
+      "en": "suspender_upper_anchor_head",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_lower_anchor_head",
+      "zh": "吊杆-下端锚头",
+      "en": "suspender_lower_anchor_head",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_clevis_connection",
+      "zh": "吊杆-叉耳连接",
+      "en": "suspender_clevis_connection",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_pin_connection",
+      "zh": "吊杆-销轴连接",
+      "en": "suspender_pin_connection",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_clamp_connection",
+      "zh": "吊杆-索夹连接",
+      "en": "suspender_clamp_connection",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_anchor_box",
+      "zh": "吊杆-锚箱",
+      "en": "suspender_anchor_box",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_damper",
+      "zh": "吊杆-减振器",
+      "en": "suspender_damper",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_sheath",
+      "zh": "吊杆-护套",
+      "en": "suspender_sheath",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_tensioning_end",
+      "zh": "吊杆-张拉端",
+      "en": "suspender_tensioning_end",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_fixed_end",
+      "zh": "吊杆-固定端",
+      "en": "suspender_fixed_end",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_adjustment_device",
+      "zh": "吊杆-调节装置",
+      "en": "suspender_adjustment_device",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_waterproofing",
+      "zh": "吊杆-防水构造",
+      "en": "suspender_waterproofing",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "SU:suspender_inspection_ladder",
+      "zh": "吊杆-检修爬梯",
+      "en": "suspender_inspection_ladder",
+      "system": "SU",
+      "system_zh": "吊杆系统",
+      "system_en": "suspender_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_steel_box",
+      "zh": "加劲梁-钢箱梁",
+      "en": "stiffening_girder_steel_box",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_steel_truss",
+      "zh": "加劲梁-钢桁梁",
+      "en": "stiffening_girder_steel_truss",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_concrete_box",
+      "zh": "加劲梁-混凝土箱梁",
+      "en": "stiffening_girder_concrete_box",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_composite",
+      "zh": "加劲梁-钢-混组合",
+      "en": "stiffening_girder_composite",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_streamlined_box",
+      "zh": "加劲梁-扁平流线型钢箱",
+      "en": "stiffening_girder_streamlined_box",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_inverted_trapezoid_box",
+      "zh": "加劲梁-倒梯形钢箱",
+      "en": "stiffening_girder_inverted_trapezoid_box",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_single_cell",
+      "zh": "加劲梁-单箱单室",
+      "en": "stiffening_girder_single_cell",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_multi_cell",
+      "zh": "加劲梁-单箱多室",
+      "en": "stiffening_girder_multi_cell",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_multi_box",
+      "zh": "加劲梁-多箱单室",
+      "en": "stiffening_girder_multi_box",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_top_chord",
+      "zh": "加劲梁-上弦杆",
+      "en": "stiffening_girder_top_chord",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_bottom_chord",
+      "zh": "加劲梁-下弦杆",
+      "en": "stiffening_girder_bottom_chord",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_web_member",
+      "zh": "加劲梁-腹杆",
+      "en": "stiffening_girder_web_member",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_lateral_bracing",
+      "zh": "加劲梁-平联",
+      "en": "stiffening_girder_lateral_bracing",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_transverse_bracing",
+      "zh": "加劲梁-横联",
+      "en": "stiffening_girder_transverse_bracing",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_gusset_plate",
+      "zh": "加劲梁-节点板",
+      "en": "stiffening_girder_gusset_plate",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_chord_joint",
+      "zh": "加劲梁-弦杆接头",
+      "en": "stiffening_girder_chord_joint",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_web_joint",
+      "zh": "加劲梁-腹杆接头",
+      "en": "stiffening_girder_web_joint",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_deck_system",
+      "zh": "加劲梁-桥面系",
+      "en": "stiffening_girder_deck_system",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_fairing",
+      "zh": "加劲梁-风嘴",
+      "en": "stiffening_girder_fairing",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_deflector",
+      "zh": "加劲梁-导流板",
+      "en": "stiffening_girder_deflector",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_inspection_rail",
+      "zh": "加劲梁-检修车轨道",
+      "en": "stiffening_girder_inspection_rail",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_suspension_point",
+      "zh": "加劲梁-吊点",
+      "en": "stiffening_girder_suspension_point",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_support_corbet",
+      "zh": "加劲梁-支承牛腿",
+      "en": "stiffening_girder_support_corbet",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "ST:stiffening_girder_expansion_joint_segment",
+      "zh": "加劲梁-伸缩装置连接段",
+      "en": "stiffening_girder_expansion_joint_segment",
+      "system": "ST",
+      "system_zh": "加劲梁系统",
+      "system_en": "stiffening_girder_system",
+      "group": "superstructure"
+    },
+    {
+      "id": "PA:pier_column",
+      "zh": "桥墩-柱式墩",
+      "en": "pier_column",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_twin_column",
+      "zh": "桥墩-双柱式墩",
+      "en": "pier_twin_column",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_multi_column",
+      "zh": "桥墩-多柱式墩",
+      "en": "pier_multi_column",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_rectangular",
+      "zh": "桥墩-矩形墩",
+      "en": "pier_rectangular",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_round_ended",
+      "zh": "桥墩-圆端形墩",
+      "en": "pier_round_ended",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_pointed",
+      "zh": "桥墩-尖端形墩",
+      "en": "pier_pointed",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_hollow",
+      "zh": "桥墩-空心墩",
+      "en": "pier_hollow",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_solid",
+      "zh": "桥墩-实心墩",
+      "en": "pier_solid",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_thin_walled",
+      "zh": "桥墩-薄壁墩",
+      "en": "pier_thin_walled",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_single_column",
+      "zh": "桥墩-独柱墩",
+      "en": "pier_single_column",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_portal",
+      "zh": "桥墩-门式墩",
+      "en": "pier_portal",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_frame",
+      "zh": "桥墩-框架墩",
+      "en": "pier_frame",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_vase_shaped",
+      "zh": "桥墩-花瓶墩",
+      "en": "pier_vase_shaped",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_twin_wall",
+      "zh": "桥墩-双壁墩",
+      "en": "pier_twin_wall",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_tower",
+      "zh": "桥墩-塔式墩",
+      "en": "pier_tower",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_transition",
+      "zh": "桥墩-过渡墩",
+      "en": "pier_transition",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_braking",
+      "zh": "桥墩-制动墩",
+      "en": "pier_braking",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_anti_collision",
+      "zh": "桥墩-防撞墩",
+      "en": "pier_anti_collision",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_shaft",
+      "zh": "桥墩-墩身",
+      "en": "pier_shaft",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_cap",
+      "zh": "桥墩-墩帽",
+      "en": "pier_cap",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_neck",
+      "zh": "桥墩-墩颈",
+      "en": "pier_neck",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_pedestal",
+      "zh": "桥墩-托盘",
+      "en": "pier_pedestal",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_tie_beam",
+      "zh": "桥墩-系梁",
+      "en": "pier_tie_beam",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:pier_pile_cap_beam",
+      "zh": "桥墩-盖梁",
+      "en": "pier_pile_cap_beam",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_gravity",
+      "zh": "桥台-重力式桥台",
+      "en": "abutment_gravity",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_u_shaped",
+      "zh": "桥台-U形桥台",
+      "en": "abutment_u_shaped",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_wing_wall",
+      "zh": "桥台-耳墙式桥台",
+      "en": "abutment_wing_wall",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_pile_column",
+      "zh": "桥台-桩柱式桥台",
+      "en": "abutment_pile_column",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_frame",
+      "zh": "桥台-框架式桥台",
+      "en": "abutment_frame",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_anchor_slab",
+      "zh": "桥台-锚定板桥台",
+      "en": "abutment_anchor_slab",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_body",
+      "zh": "桥台-台身",
+      "en": "abutment_body",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_cap",
+      "zh": "桥台-台帽",
+      "en": "abutment_cap",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_wing",
+      "zh": "桥台-耳墙",
+      "en": "abutment_wing",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_backwall",
+      "zh": "桥台-背墙",
+      "en": "abutment_backwall",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_cone_slope",
+      "zh": "桥台-锥坡",
+      "en": "abutment_cone_slope",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "PA:abutment_approach_slab",
+      "zh": "桥台-搭板",
+      "en": "abutment_approach_slab",
+      "system": "PA",
+      "system_zh": "墩台系统",
+      "system_en": "pier_abutment_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_spread",
+      "zh": "基础-扩大基础",
+      "en": "foundation_spread",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile",
+      "zh": "基础-桩基础",
+      "en": "foundation_pile",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_group",
+      "zh": "基础-群桩基础",
+      "en": "foundation_pile_group",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_caisson",
+      "zh": "基础-沉井基础",
+      "en": "foundation_caisson",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_box_caisson",
+      "zh": "基础-沉箱基础",
+      "en": "foundation_box_caisson",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_tubular_column",
+      "zh": "基础-管柱基础",
+      "en": "foundation_tubular_column",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_diaphragm_wall",
+      "zh": "基础-地下连续墙",
+      "en": "foundation_diaphragm_wall",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_cap",
+      "zh": "基础-承台",
+      "en": "foundation_pile_cap",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_tie_beam",
+      "zh": "基础-系梁",
+      "en": "foundation_tie_beam",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_shaft",
+      "zh": "基础-桩身",
+      "en": "foundation_pile_shaft",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_head",
+      "zh": "基础-桩帽",
+      "en": "foundation_pile_head",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_steel_casing",
+      "zh": "基础-钢护筒",
+      "en": "foundation_steel_casing",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_rebar_cage",
+      "zh": "基础-钢筋笼",
+      "en": "foundation_rebar_cage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_anchorage",
+      "zh": "基础-锚碇基础",
+      "en": "foundation_anchorage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_gravity_anchorage",
+      "zh": "基础-重力式锚碇",
+      "en": "foundation_gravity_anchorage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_tunnel_anchorage",
+      "zh": "基础-隧道式锚碇",
+      "en": "foundation_tunnel_anchorage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_diaphragm_wall_anchorage",
+      "zh": "基础-地下连续墙锚碇",
+      "en": "foundation_diaphragm_wall_anchorage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_anchorage",
+      "zh": "基础-桩基锚碇",
+      "en": "foundation_pile_anchorage",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_cofferdam",
+      "zh": "基础-围堰",
+      "en": "foundation_cofferdam",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_sheet_pile_cofferdam",
+      "zh": "基础-钢板桩围堰",
+      "en": "foundation_sheet_pile_cofferdam",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_double_wall_cofferdam",
+      "zh": "基础-双壁钢围堰",
+      "en": "foundation_double_wall_cofferdam",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_seal_concrete",
+      "zh": "基础-封底混凝土",
+      "en": "foundation_seal_concrete",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_excavation_support",
+      "zh": "基础-基坑支护",
+      "en": "foundation_excavation_support",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_ground_improvement",
+      "zh": "基础-地基加固",
+      "en": "foundation_ground_improvement",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_grouting",
+      "zh": "基础-注浆加固",
+      "en": "foundation_grouting",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_pile_cap_embedment",
+      "zh": "基础-承台预埋件",
+      "en": "foundation_pile_cap_embedment",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_earthing",
+      "zh": "基础-接地装置",
+      "en": "foundation_earthing",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_inspection_pipe",
+      "zh": "基础-检测管",
+      "en": "foundation_inspection_pipe",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_acoustic_pipe",
+      "zh": "基础-声测管",
+      "en": "foundation_acoustic_pipe",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "FD:foundation_dewatering_well",
+      "zh": "基础-降水井",
+      "en": "foundation_dewatering_well",
+      "system": "FD",
+      "system_zh": "基础系统",
+      "system_en": "foundation_system",
+      "group": "substructure"
+    },
+    {
+      "id": "BR:bearing_pot_rubber",
+      "zh": "支座-盆式橡胶支座",
+      "en": "bearing_pot_rubber",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_spherical_steel",
+      "zh": "支座-球型钢支座",
+      "en": "bearing_spherical_steel",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_laminated_rubber",
+      "zh": "支座-板式橡胶支座",
+      "en": "bearing_laminated_rubber",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_roller",
+      "zh": "支座-辊轴支座",
+      "en": "bearing_roller",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_rocker",
+      "zh": "支座-摇轴支座",
+      "en": "bearing_rocker",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_arc",
+      "zh": "支座-弧形支座",
+      "en": "bearing_arc",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_spherical",
+      "zh": "支座-球面支座",
+      "en": "bearing_spherical",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_cylindrical",
+      "zh": "支座-柱面支座",
+      "en": "bearing_cylindrical",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_butterfly",
+      "zh": "支座-蝶形支座",
+      "en": "bearing_butterfly",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_lead_rubber",
+      "zh": "支座-铅芯橡胶支座",
+      "en": "bearing_lead_rubber",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_high_damping_rubber",
+      "zh": "支座-高阻尼橡胶支座",
+      "en": "bearing_high_damping_rubber",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_friction_pendulum",
+      "zh": "支座-摩擦摆支座",
+      "en": "bearing_friction_pendulum",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_sliding_plate",
+      "zh": "支座-滑板支座",
+      "en": "bearing_sliding_plate",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_fixed",
+      "zh": "支座-固定支座",
+      "en": "bearing_fixed",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_unidirectional_movable",
+      "zh": "支座-单向活动支座",
+      "en": "bearing_unidirectional_movable",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_bidirectional_movable",
+      "zh": "支座-双向活动支座",
+      "en": "bearing_bidirectional_movable",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_uplift_resistant",
+      "zh": "支座-抗拔支座",
+      "en": "bearing_uplift_resistant",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_wind_resistant",
+      "zh": "支座-抗风支座",
+      "en": "bearing_wind_resistant",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_seismic",
+      "zh": "支座-抗震支座",
+      "en": "bearing_seismic",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_temporary",
+      "zh": "支座-临时支座",
+      "en": "bearing_temporary",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_pedestal",
+      "zh": "支座-支座垫石",
+      "en": "bearing_pedestal",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_anchor_bolt",
+      "zh": "支座-锚栓",
+      "en": "bearing_anchor_bolt",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_restraint_block",
+      "zh": "支座-限位块",
+      "en": "bearing_restraint_block",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_stopper",
+      "zh": "支座-挡块",
+      "en": "bearing_stopper",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_anti_fall_beam_device",
+      "zh": "支座-防落梁装置",
+      "en": "bearing_anti_fall_beam_device",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_plate",
+      "zh": "支座-支座板",
+      "en": "bearing_plate",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_upper_shoe",
+      "zh": "支座-上摆",
+      "en": "bearing_upper_shoe",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_lower_shoe",
+      "zh": "支座-下摆",
+      "en": "bearing_lower_shoe",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_pin",
+      "zh": "支座-销轴",
+      "en": "bearing_pin",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_ptfe_slide",
+      "zh": "支座-聚四氟乙烯滑板",
+      "en": "bearing_ptfe_slide",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_seal_ring",
+      "zh": "支座-密封圈",
+      "en": "bearing_seal_ring",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "BR:bearing_installation_bolt",
+      "zh": "支座-支座安装螺栓",
+      "en": "bearing_installation_bolt",
+      "system": "BR",
+      "system_zh": "支座系统",
+      "system_en": "bearing_system",
+      "group": "bearing"
+    },
+    {
+      "id": "PV:pavement_asphalt_surface_course",
+      "zh": "铺装-沥青混凝土上面层",
+      "en": "pavement_asphalt_surface_course",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_asphalt_binder_course",
+      "zh": "铺装-沥青混凝土下面层",
+      "en": "pavement_asphalt_binder_course",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_sma",
+      "zh": "铺装-改性沥青玛蹄脂碎石",
+      "en": "pavement_sma",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_epoxy_asphalt",
+      "zh": "铺装-环氧沥青混凝土",
+      "en": "pavement_epoxy_asphalt",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_gussasphalt",
+      "zh": "铺装-浇注式沥青混凝土",
+      "en": "pavement_gussasphalt",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_cement_concrete",
+      "zh": "铺装-水泥混凝土铺装",
+      "en": "pavement_cement_concrete",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_steel_fibre_concrete",
+      "zh": "铺装-钢纤维混凝土铺装",
+      "en": "pavement_steel_fibre_concrete",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_waterproof_bonding_layer",
+      "zh": "铺装-防水粘结层",
+      "en": "pavement_waterproof_bonding_layer",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_waterproof_membrane",
+      "zh": "铺装-防水卷材",
+      "en": "pavement_waterproof_membrane",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_waterproof_coating",
+      "zh": "铺装-防水涂料",
+      "en": "pavement_waterproof_coating",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_stress_absorbing_layer",
+      "zh": "铺装-应力吸收层",
+      "en": "pavement_stress_absorbing_layer",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_tack_coat",
+      "zh": "铺装-粘层油",
+      "en": "pavement_tack_coat",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_prime_coat",
+      "zh": "铺装-透层油",
+      "en": "pavement_prime_coat",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_seal_coat",
+      "zh": "铺装-封层",
+      "en": "pavement_seal_coat",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_milling_layer",
+      "zh": "铺装-铣刨层",
+      "en": "pavement_milling_layer",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_levelling_course",
+      "zh": "铺装-调平层",
+      "en": "pavement_levelling_course",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_blinding_course",
+      "zh": "铺装-找平层",
+      "en": "pavement_blinding_course",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_shot_blasted_surface",
+      "zh": "铺装-桥面抛丸处理层",
+      "en": "pavement_shot_blasted_surface",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_anti_skid_wearing_course",
+      "zh": "铺装-防滑磨耗层",
+      "en": "pavement_anti_skid_wearing_course",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_coloured",
+      "zh": "铺装-彩色铺装",
+      "en": "pavement_coloured",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_median",
+      "zh": "铺装-中央分隔带铺装",
+      "en": "pavement_median",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "PV:pavement_sidewalk",
+      "zh": "铺装-人行道铺装",
+      "en": "pavement_sidewalk",
+      "system": "PV",
+      "system_zh": "桥面铺装系统",
+      "system_en": "deck_pavement_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_modular",
+      "zh": "伸缩缝-模数式",
+      "en": "expansion_joint_modular",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_finger_plate",
+      "zh": "伸缩缝-梳齿板式",
+      "en": "expansion_joint_finger_plate",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_plate_rubber",
+      "zh": "伸缩缝-板式橡胶",
+      "en": "expansion_joint_plate_rubber",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_steel_supported",
+      "zh": "伸缩缝-钢制支承式",
+      "en": "expansion_joint_steel_supported",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_butt",
+      "zh": "伸缩缝-对接式",
+      "en": "expansion_joint_butt",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_filled",
+      "zh": "伸缩缝-填充式",
+      "en": "expansion_joint_filled",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_seamless",
+      "zh": "伸缩缝-无缝式",
+      "en": "expansion_joint_seamless",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_single_gap",
+      "zh": "伸缩缝-单缝",
+      "en": "expansion_joint_single_gap",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_double_gap",
+      "zh": "伸缩缝-双缝",
+      "en": "expansion_joint_double_gap",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_multi_gap",
+      "zh": "伸缩缝-多缝",
+      "en": "expansion_joint_multi_gap",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_profiled_steel",
+      "zh": "伸缩缝-异形钢",
+      "en": "expansion_joint_profiled_steel",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_edge_beam",
+      "zh": "伸缩缝-边梁",
+      "en": "expansion_joint_edge_beam",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_centre_beam",
+      "zh": "伸缩缝-中梁",
+      "en": "expansion_joint_centre_beam",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_cross_beam",
+      "zh": "伸缩缝-横梁",
+      "en": "expansion_joint_cross_beam",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_displacement_box",
+      "zh": "伸缩缝-位移箱",
+      "en": "expansion_joint_displacement_box",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_support_cross_beam",
+      "zh": "伸缩缝-支承横梁",
+      "en": "expansion_joint_support_cross_beam",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_sliding_support",
+      "zh": "伸缩缝-滑动支承",
+      "en": "expansion_joint_sliding_support",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_anchor_rebar",
+      "zh": "伸缩缝-锚固钢筋",
+      "en": "expansion_joint_anchor_rebar",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_transition_concrete",
+      "zh": "伸缩缝-过渡区混凝土",
+      "en": "expansion_joint_transition_concrete",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_waterstop",
+      "zh": "伸缩缝-止水带",
+      "en": "expansion_joint_waterstop",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_drainage_channel",
+      "zh": "伸缩缝-排水槽",
+      "en": "expansion_joint_drainage_channel",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_cover",
+      "zh": "伸缩缝-防护罩",
+      "en": "expansion_joint_cover",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_barrier_connection",
+      "zh": "伸缩缝-防撞护栏连接段",
+      "en": "expansion_joint_barrier_connection",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "EJ:expansion_joint_inspection_cover",
+      "zh": "伸缩缝-检修盖板",
+      "en": "expansion_joint_inspection_cover",
+      "system": "EJ",
+      "system_zh": "伸缩缝系统",
+      "system_en": "expansion_joint_system",
+      "group": "deck"
+    },
+    {
+      "id": "RL:railing_concrete_barrier",
+      "zh": "护栏-混凝土防撞护栏",
+      "en": "railing_concrete_barrier",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_steel",
+      "zh": "护栏-钢护栏",
+      "en": "railing_steel",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_composite",
+      "zh": "护栏-组合式护栏",
+      "en": "railing_composite",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_cable",
+      "zh": "护栏-缆索护栏",
+      "en": "railing_cable",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_beam_post_steel",
+      "zh": "护栏-梁柱式钢护栏",
+      "en": "railing_beam_post_steel",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_wall",
+      "zh": "护栏-墙式护栏",
+      "en": "railing_wall",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_metal_beam_post",
+      "zh": "护栏-金属梁柱式",
+      "en": "railing_metal_beam_post",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_concrete_wall",
+      "zh": "护栏-混凝土墙式",
+      "en": "railing_concrete_wall",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_new_jersey",
+      "zh": "护栏-新泽西式",
+      "en": "railing_new_jersey",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_f_shape",
+      "zh": "护栏-F形",
+      "en": "railing_f_shape",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_single_slope",
+      "zh": "护栏-单坡式",
+      "en": "railing_single_slope",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_reinforced",
+      "zh": "护栏-加强型",
+      "en": "railing_reinforced",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_crash_cushion",
+      "zh": "护栏-防撞垫",
+      "en": "railing_crash_cushion",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_buffer_facility",
+      "zh": "护栏-缓冲设施",
+      "en": "railing_buffer_facility",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_terminal",
+      "zh": "护栏-端头",
+      "en": "railing_terminal",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:railing_transition",
+      "zh": "护栏-过渡段",
+      "en": "railing_transition",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_pedestrian",
+      "zh": "栏杆-人行栏杆",
+      "en": "balustrade_pedestrian",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_stainless_steel",
+      "zh": "栏杆-不锈钢栏杆",
+      "en": "balustrade_stainless_steel",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_cast_iron",
+      "zh": "栏杆-铸铁栏杆",
+      "en": "balustrade_cast_iron",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_concrete",
+      "zh": "栏杆-混凝土栏杆",
+      "en": "balustrade_concrete",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_steel",
+      "zh": "栏杆-钢制栏杆",
+      "en": "balustrade_steel",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_handrail",
+      "zh": "栏杆-扶手",
+      "en": "balustrade_handrail",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_post",
+      "zh": "栏杆-立柱",
+      "en": "balustrade_post",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_rail",
+      "zh": "栏杆-横杆",
+      "en": "balustrade_rail",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_panel",
+      "zh": "栏杆-栏板",
+      "en": "balustrade_panel",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "RL:balustrade_base",
+      "zh": "栏杆-底座",
+      "en": "balustrade_base",
+      "system": "RL",
+      "system_zh": "栏杆护栏系统",
+      "system_en": "railing_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_scupper_pipe",
+      "zh": "排水-泄水管",
+      "en": "drain_scupper_pipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_cast_iron_scupper",
+      "zh": "排水-铸铁泄水管",
+      "en": "drain_cast_iron_scupper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_upvc_scupper",
+      "zh": "排水-UPVC泄水管",
+      "en": "drain_upvc_scupper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_stainless_scupper",
+      "zh": "排水-不锈钢泄水管",
+      "en": "drain_stainless_scupper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_vertical_scupper",
+      "zh": "排水-竖向泄水管",
+      "en": "drain_vertical_scupper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_transverse_scupper",
+      "zh": "排水-横向泄水管",
+      "en": "drain_transverse_scupper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_sump",
+      "zh": "排水-集水井",
+      "en": "drain_sump",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_inlet",
+      "zh": "排水-集水口",
+      "en": "drain_inlet",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_gutter",
+      "zh": "排水-排水沟",
+      "en": "drain_gutter",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_side_gutter",
+      "zh": "排水-边沟",
+      "en": "drain_side_gutter",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_interceptor_ditch",
+      "zh": "排水-截水沟",
+      "en": "drain_interceptor_ditch",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_chute",
+      "zh": "排水-急流槽",
+      "en": "drain_chute",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_drop",
+      "zh": "排水-跌水",
+      "en": "drain_drop",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_sand_trap",
+      "zh": "排水-沉砂池",
+      "en": "drain_sand_trap",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_manhole",
+      "zh": "排水-检查井",
+      "en": "drain_manhole",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_gully",
+      "zh": "排水-雨水口",
+      "en": "drain_gully",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_rain_hopper",
+      "zh": "排水-雨水斗",
+      "en": "drain_rain_hopper",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_downpipe",
+      "zh": "排水-落水管",
+      "en": "drain_downpipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_main_pipe",
+      "zh": "排水-干管",
+      "en": "drain_main_pipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_branch_pipe",
+      "zh": "排水-支管",
+      "en": "drain_branch_pipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_transverse_pipe",
+      "zh": "排水-横向排水管",
+      "en": "drain_transverse_pipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_longitudinal_pipe",
+      "zh": "排水-纵向排水管",
+      "en": "drain_longitudinal_pipe",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_pump_station",
+      "zh": "排水-泵站",
+      "en": "drain_pump_station",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_submersible_pump",
+      "zh": "排水-潜水泵",
+      "en": "drain_submersible_pump",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_check_valve",
+      "zh": "排水-止回阀",
+      "en": "drain_check_valve",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_gate_valve",
+      "zh": "排水-闸阀",
+      "en": "drain_gate_valve",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_pipe_bracket",
+      "zh": "排水-管道支架",
+      "en": "drain_pipe_bracket",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_pipe_hanger",
+      "zh": "排水-管道吊架",
+      "en": "drain_pipe_hanger",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_expansion_bellows",
+      "zh": "排水-伸缩节",
+      "en": "drain_expansion_bellows",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_waterproof_sleeve",
+      "zh": "排水-防水套管",
+      "en": "drain_waterproof_sleeve",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_vent",
+      "zh": "排水-通气孔",
+      "en": "drain_vent",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    },
+    {
+      "id": "DR:drain_cleanout",
+      "zh": "排水-清扫口",
+      "en": "drain_cleanout",
+      "system": "DR",
+      "system_zh": "排水系统",
+      "system_en": "drainage_system",
+      "group": "auxiliary"
+    }
+  ],
+  "subelements": [
+    {
+      "id": "top_plate",
+      "zh": "顶板"
+    },
+    {
+      "id": "bottom_plate",
+      "zh": "底板"
+    },
+    {
+      "id": "web",
+      "zh": "腹板"
+    },
+    {
+      "id": "flange",
+      "zh": "翼缘板"
+    },
+    {
+      "id": "stiffener",
+      "zh": "加劲肋"
+    },
+    {
+      "id": "diaphragm",
+      "zh": "横隔板"
+    },
+    {
+      "id": "joint",
+      "zh": "接头"
+    },
+    {
+      "id": "end",
+      "zh": "端部"
+    },
+    {
+      "id": "midspan",
+      "zh": "跨中"
+    },
+    {
+      "id": "support",
+      "zh": "支点"
+    },
+    {
+      "id": "anchorage",
+      "zh": "锚固区"
+    },
+    {
+      "id": "surface",
+      "zh": "表面"
+    },
+    {
+      "id": "inner_side",
+      "zh": "内侧"
+    },
+    {
+      "id": "outer_side",
+      "zh": "外侧"
+    },
+    {
+      "id": "upper_part",
+      "zh": "上部"
+    },
+    {
+      "id": "lower_part",
+      "zh": "下部"
+    },
+    {
+      "id": "root",
+      "zh": "根部"
+    },
+    {
+      "id": "tip",
+      "zh": "端部/尖端"
+    }
+  ],
+  "defect_types": [
+    {
+      "id": "crack",
+      "zh": "裂缝"
+    },
+    {
+      "id": "corrosion",
+      "zh": "锈蚀"
+    },
+    {
+      "id": "spalling",
+      "zh": "剥落"
+    },
+    {
+      "id": "honeycomb",
+      "zh": "蜂窝麻面"
+    },
+    {
+      "id": "wire_breakage",
+      "zh": "断丝"
+    },
+    {
+      "id": "cable_corrosion",
+      "zh": "缆索锈蚀"
+    },
+    {
+      "id": "anchor_head_damage",
+      "zh": "锚头损伤"
+    },
+    {
+      "id": "deformation",
+      "zh": "变形"
+    },
+    {
+      "id": "settlement",
+      "zh": "沉降"
+    },
+    {
+      "id": "displacement",
+      "zh": "位移"
+    },
+    {
+      "id": "bearing_extrusion",
+      "zh": "支座挤出"
+    },
+    {
+      "id": "bearing_slip",
+      "zh": "支座滑移"
+    },
+    {
+      "id": "joint_leakage",
+      "zh": "伸缩缝渗漏"
+    },
+    {
+      "id": "pavement_rutting",
+      "zh": "铺装车辙"
+    },
+    {
+      "id": "pavement_cracking",
+      "zh": "铺装开裂"
+    },
+    {
+      "id": "drain_blockage",
+      "zh": "排水堵塞"
+    },
+    {
+      "id": "railing_damage",
+      "zh": "护栏损伤"
+    },
+    {
+      "id": "scour",
+      "zh": "冲刷"
+    },
+    {
+      "id": "rebar_exposure",
+      "zh": "钢筋外露"
+    },
+    {
+      "id": "delamination",
+      "zh": "分层"
+    }
+  ],
+  "metric_types": [
+    {
+      "id": "crack_width",
+      "zh": "裂缝宽度",
+      "unit": "mm"
+    },
+    {
+      "id": "crack_length",
+      "zh": "裂缝长度",
+      "unit": "m"
+    },
+    {
+      "id": "crack_area",
+      "zh": "裂缝面积",
+      "unit": "m²"
+    },
+    {
+      "id": "deflection",
+      "zh": "挠度",
+      "unit": "mm"
+    },
+    {
+      "id": "strain",
+      "zh": "应变",
+      "unit": "με"
+    },
+    {
+      "id": "cable_force",
+      "zh": "索力",
+      "unit": "kN"
+    },
+    {
+      "id": "suspender_force",
+      "zh": "吊杆力",
+      "unit": "kN"
+    },
+    {
+      "id": "broken_wire_count",
+      "zh": "断丝数",
+      "unit": "根"
+    },
+    {
+      "id": "corrosion_area",
+      "zh": "锈蚀面积",
+      "unit": "m²"
+    },
+    {
+      "id": "corrosion_depth",
+      "zh": "锈蚀深度",
+      "unit": "mm"
+    },
+    {
+      "id": "settlement_value",
+      "zh": "沉降值",
+      "unit": "mm"
+    },
+    {
+      "id": "displacement_value",
+      "zh": "位移值",
+      "unit": "mm"
+    },
+    {
+      "id": "bearing_displacement",
+      "zh": "支座位移",
+      "unit": "mm"
+    },
+    {
+      "id": "expansion_joint_gap",
+      "zh": "伸缩缝间隙",
+      "unit": "mm"
+    },
+    {
+      "id": "pavement_rutting_depth",
+      "zh": "车辙深度",
+      "unit": "mm"
+    },
+    {
+      "id": "friction_coefficient",
+      "zh": "摩擦系数",
+      "unit": "-"
+    },
+    {
+      "id": "technical_condition_score",
+      "zh": "技术状况评分",
+      "unit": "-"
+    },
+    {
+      "id": "component_condition_grade",
+      "zh": "部件状况等级",
+      "unit": "1-5"
+    }
+  ],
+  "auxiliary_types": [
+    {
+      "id": "inspection_method",
+      "zh": "检测方法"
+    },
+    {
+      "id": "maintenance_measure",
+      "zh": "养护措施"
+    },
+    {
+      "id": "specification_clause",
+      "zh": "规范条文"
+    },
+    {
+      "id": "inspection_batch",
+      "zh": "检测批次"
+    },
+    {
+      "id": "replacement_record",
+      "zh": "更换记录"
+    },
+    {
+      "id": "evaluation_grade",
+      "zh": "评定等级"
+    },
+    {
+      "id": "material",
+      "zh": "材料"
+    },
+    {
+      "id": "construction_stage",
+      "zh": "施工阶段"
+    }
+  ],
+  "carriageway_sides": [
+    {
+      "id": "left",
+      "zh": "左幅"
+    },
+    {
+      "id": "right",
+      "zh": "右幅"
+    },
+    {
+      "id": "median",
+      "zh": "中央分隔带"
+    },
+    {
+      "id": "upstream",
+      "zh": "上游侧"
+    },
+    {
+      "id": "downstream",
+      "zh": "下游侧"
+    },
+    {
+      "id": "inner",
+      "zh": "内侧"
+    },
+    {
+      "id": "outer",
+      "zh": "外侧"
+    }
+  ],
+  "side_null_tolerance_m": 0.5,
+  "relations": {
+    "structural": [
+      {
+        "predicate": "part_of",
+        "zh": "属于",
+        "signature": "StructuralComponent → StructuralComponent"
+      },
+      {
+        "predicate": "adjacent_to",
+        "zh": "相邻于",
+        "signature": "StructuralComponent → StructuralComponent"
+      },
+      {
+        "predicate": "supported_by",
+        "zh": "支承于",
+        "signature": "StructuralComponent → StructuralComponent"
+      },
+      {
+        "predicate": "located_at",
+        "zh": "位于",
+        "signature": "StructuralComponent → StructuralComponent"
+      }
+    ],
+    "state": [
+      {
+        "predicate": "has_defect",
+        "zh": "存在病害",
+        "signature": "StructuralComponent → Defect"
+      },
+      {
+        "predicate": "has_metric",
+        "zh": "具有指标",
+        "signature": "StructuralComponent → InspectionMetric"
+      },
+      {
+        "predicate": "has_value",
+        "zh": "取值",
+        "signature": "InspectionMetric → AuxiliaryEntity"
+      },
+      {
+        "predicate": "has_evaluation",
+        "zh": "评定为",
+        "signature": "Defect/InspectionMetric → AuxiliaryEntity"
+      }
+    ],
+    "temporal": [
+      {
+        "predicate": "observed_at",
+        "zh": "观测于",
+        "signature": "Defect/InspectionMetric → AuxiliaryEntity(batch)"
+      },
+      {
+        "predicate": "evolved_from",
+        "zh": "演化自",
+        "signature": "Defect → Defect"
+      }
+    ],
+    "specification_maintenance": [
+      {
+        "predicate": "specified_by",
+        "zh": "依据",
+        "signature": "Defect/InspectionMetric → AuxiliaryEntity(clause)"
+      },
+      {
+        "predicate": "repaired_by",
+        "zh": "维修方式",
+        "signature": "StructuralComponent → AuxiliaryEntity(measure)"
+      },
+      {
+        "predicate": "recommend_measure",
+        "zh": "建议措施",
+        "signature": "Defect → AuxiliaryEntity(measure)"
+      }
+    ],
+    "causal": [
+      {
+        "predicate": "cause",
+        "zh": "导致",
+        "signature": "AuxiliaryEntity → Defect"
+      },
+      {
+        "predicate": "aggravate",
+        "zh": "加剧",
+        "signature": "AuxiliaryEntity → Defect"
+      }
+    ],
+    "lifecycle": [
+      {
+        "predicate": "replaced_at",
+        "zh": "更换于",
+        "signature": "StructuralComponent → AuxiliaryEntity(replacement)"
+      }
+    ],
+    "cross_layer": [
+      {
+        "predicate": "extracted_from",
+        "zh": "抽取自",
+        "signature": "Entity → MSL node of T_sem"
+      },
+      {
+        "predicate": "anchored_to",
+        "zh": "锚定到",
+        "signature": "Entity → component node of T_phy"
+      },
+      {
+        "predicate": "evidenced_by",
+        "zh": "证据为",
+        "signature": "Entity/Relation → evidence node of E_evi"
+      }
+    ]
+  }
+}

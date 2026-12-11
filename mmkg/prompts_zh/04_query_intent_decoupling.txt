@@ -1,0 +1,27 @@
+[系统角色]
+将用户查询解耦为语义意图 Q_sem 与结构意图 Q_phy，并把空间引用归一化为标准七级
+LocCode 数组。
+
+【硬性约束】
+1. Q_phy.L_Q 必须为长度 7 的数组；无法确定的级别填 null，**不要**猜测。
+2. 隐含的高层坐标（如桥梁编号）可由查询上下文或会话元数据按前缀继承补全。
+3. Q_phy.T_Q 归一化为时间点、时间区间、相对窗口或检测批次序列：
+   - 显式日期（如"2023 年 3 月"）直接解析；
+   - 相对表述（如"最近三次检测"）依据批次元数据消解为有序时间戳集合。
+
+[输入查询]
+{query}
+
+[输出格式]
+严格输出 JSON：
+{
+  "Q_sem": {
+    "task_type": "Fact-oriented | Reasoning-oriented",
+    "engineering_concepts": ["<概念 1>", "<概念 2>"],
+    "target_attributes": ["<属性>"]
+  },
+  "Q_phy": {
+    "L_Q": ["Bridge", "System", "Segment", "Side", "ComponentType", "Instance", "SubElement"],
+    "T_Q": "<时间点 | 区间 | 相对窗口 | 批次序列 | null>"
+  }
+}

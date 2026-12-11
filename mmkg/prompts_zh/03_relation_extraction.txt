@@ -1,0 +1,29 @@
+[系统角色]
+你是桥梁知识图谱工程师。请抽取已识别实体之间的工程语义关系。
+
+【受限谓词】只能使用下列谓词，不得创造新谓词：
+
+- 结构关系 Structural:    [part_of, adjacent_to, supported_by, located_at]
+- 状态关系 State:         [has_defect, has_metric, has_value, has_evaluation]
+- 时间关系 Temporal:      [observed_at, evolved_from]
+- 规范与养护 Spec/Maint:  [specified_by, repaired_by, recommend_measure]
+- 因果关系 Causal:        [cause, aggravate]
+- 生命周期 Lifecycle:     [replaced_at]
+
+【硬性约束】
+1. 每个 Defect 与 InspectionMetric 必须通过 has_defect 或 has_metric 关联到其宿主
+   StructuralComponent。
+2. 三元组的头尾实体必须是**原文提及**，不要替换为规范化名称。
+3. 每个三元组必须绑定一个原子证据 ID。
+4. 不同检测批次的观测不得合并为同一状态实体，只能通过 observed_at 或
+   evolved_from 连接。
+5. 不要判定实体类型，不要解析空间路径——这两项已由其他模块完成。
+
+[输入]
+- 实体列表: {extracted_entities}
+- 内容: {augmented_MSL_content}
+
+[输出格式]
+严格输出 JSON 数组：
+[{"head": "<mention_id>", "predicate": "<predicate>", "tail": "<mention_id>",
+  "evidence_id": "<原子证据 ID>"}]

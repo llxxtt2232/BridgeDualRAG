@@ -1,0 +1,635 @@
+{
+  "schema": "bridgedualrag.psi/1",
+  "description": "Rule set implementing the mapping function Psi of Eq. (5): c_p = Psi(e_IFC, O_B). Psi is RULE-BASED, not learned. Rules are evaluated as an ORDERED DECISION LIST: the first rule whose conditions all hold wins. An instance matched by no rule is routed to the exception pool for manual verification.",
+  "attribute_groups": {
+    "A_type": {
+      "reads": ["IfcEntity.entityName", "IfcElement.PredefinedType", "IfcElement.ObjectType"],
+      "source": "ifcopenshell entity attributes",
+      "note": "PredefinedType USERDEFINED or NOTDEFINED disables any rule that constrains it."
+    },
+    "A_containment": {
+      "reads": ["IfcRelContainedInSpatialStructure", "IfcRelAggregates"],
+      "source": "spatial containment path up to IfcBridgePart / IfcFacilityPart",
+      "note": "Yields the level-2 structural system of the LocCode."
+    },
+    "A_geometry": {
+      "reads": ["bounding box (axis-aligned, global coords)", "elevation relative to deck surface", "lateral offset from alignment centreline", "longitudinal position", "principal axis direction"],
+      "source": "ifcopenshell.geom + IfcAlignment / IfcLinearPlacement where available",
+      "note": "Axis direction is classified as parallel / transverse / vertical relative to the alignment."
+    },
+    "A_pset": {
+      "reads": ["Pset_BeamCommon", "Pset_SlabCommon", "Pset_ColumnCommon", "Pset_FootingCommon", "Pset_PileCommon", "Pset_BearingCommon", "Pset_CableCommon", "Pset_MemberCommon", "custom O&M property sets"],
+      "source": "IfcRelDefinesByProperties",
+      "note": "Missing property sets are a leading cause of manual correction; see the accuracy note in Section 3.2.2(2)."
+    }
+  },
+  "axis_values": ["parallel", "transverse", "vertical", "any"],
+  "elevation_values": ["above_deck", "deck_zone", "below_deck", "ground", "any"],
+  "system_groups": ["superstructure", "substructure", "bearing", "deck", "auxiliary"],
+  "rules": [
+    {
+      "id": "R0001",
+      "note": "WORKED EXAMPLE (Reviewer 2). IfcBeam classified as a MAIN GIRDER. Reads: PredefinedType, containing IfcBridgePart, principal axis direction, Pset_BeamCommon.SectionForm. Consulted ontology class: SG:* (is_a StructuralComponent). Consulted relation: part_of -> BPT level-2 node.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "steel_box_single_cell"}
+      },
+      "then": {"category": "SG:steel_box_girder_single_cell"}
+    },
+    {
+      "id": "R0002",
+      "note": "WORKED EXAMPLE, continued: main girder with a twin-cell steel box section.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "steel_box_twin_cell"}
+      },
+      "then": {"category": "SG:steel_box_girder_twin_cell"}
+    },
+    {
+      "id": "R0003",
+      "note": "WORKED EXAMPLE, continued: main girder with a multi-cell steel box section.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "steel_box_multi_cell"}
+      },
+      "then": {"category": "SG:steel_box_girder_multi_cell"}
+    },
+    {
+      "id": "R0004",
+      "note": "WORKED EXAMPLE, continued: concrete box girder main girder.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "concrete_box_single_cell"}
+      },
+      "then": {"category": "SG:concrete_box_girder_single_cell"}
+    },
+    {
+      "id": "R0005",
+      "note": "WORKED EXAMPLE, continued: concrete T girder main girder.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "concrete_t"}
+      },
+      "then": {"category": "SG:concrete_t_girder_constant_section"}
+    },
+    {
+      "id": "R0006",
+      "note": "WORKED EXAMPLE, continued: truss girder main girder.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "system": ["SG"],
+        "axis": "parallel",
+        "has_property": {"Pset_BeamCommon.SectionForm": "steel_truss"}
+      },
+      "then": {"category": "SG:steel_truss_girder_warren"}
+    },
+    {
+      "id": "R0007",
+      "note": "WORKED EXAMPLE. IfcBeam classified as a CROSS BEAM: same entity type and same containment as a main girder, but the principal axis is TRANSVERSE to the alignment.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "system_group": ["superstructure"],
+        "axis": "transverse",
+        "elevation": ["deck_zone", "below_deck"]
+      },
+      "then": {"category": "DP:diaphragm_intermediate_cross_beam"}
+    },
+    {
+      "id": "R0008",
+      "note": "WORKED EXAMPLE. IfcBeam classified as a CAP BEAM: contained in a substructure part, with its elevation between the pier top and the deck soffit.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "axis": "transverse",
+        "elevation": ["below_deck"]
+      },
+      "then": {"category": "PA:pier_pile_cap_beam"}
+    },
+    {
+      "id": "R0009",
+      "note": "Tie beam of a multi-column pier: substructure, transverse, at ground level.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "axis": "transverse",
+        "elevation": ["ground"]
+      },
+      "then": {"category": "PA:pier_tie_beam"}
+    },
+    {
+      "id": "R0010",
+      "note": "IfcBeam with GIRDER semantics but an UNRESOLVED section form. The category cannot be determined from the rules; routed to the exception pool rather than guessed from semantic similarity.",
+      "when": {
+        "ifc_type": ["IfcBeam"],
+        "predefined_type": ["GIRDER"],
+        "system_group": ["superstructure"],
+        "axis": "parallel"
+      },
+      "then": {"category": null, "review_required": true, "reason": "section_form_unresolved"}
+    },
+    {
+      "id": "R0011",
+      "note": "IfcBeam with PredefinedType USERDEFINED: no rule may fire (see A_type note).",
+      "when": {"ifc_type": ["IfcBeam"], "predefined_type": ["USERDEFINED"]},
+      "then": {"category": null, "review_required": true, "reason": "predefined_type_userdefined"}
+    },
+    {
+      "id": "R0020",
+      "note": "Orthotropic steel deck plate.",
+      "when": {
+        "ifc_type": ["IfcSlab"],
+        "predefined_type": ["ROOF", "FLOOR", "BASESLAB", "LANDING"],
+        "system_group": ["superstructure"],
+        "system": ["DS"],
+        "has_property": {"Pset_SlabCommon.IsExternal": "TRUE"},
+        "has_property_any": {"Pset_SlabCommon.DeckType": ["orthotropic", "steel_orthotropic"]}
+      },
+      "then": {"category": "DS:orthotropic_steel_deck"}
+    },
+    {
+      "id": "R0021",
+      "note": "Steel deck with U ribs.",
+      "when": {
+        "ifc_type": ["IfcSlab"],
+        "system_group": ["superstructure"],
+        "system": ["DS"],
+        "has_property_any": {"Pset_SlabCommon.RibType": ["u_rib", "closed_u"]}
+      },
+      "then": {"category": "DS:steel_deck_with_u_rib"}
+    },
+    {
+      "id": "R0022",
+      "note": "Cast-in-place concrete deck slab.",
+      "when": {
+        "ifc_type": ["IfcSlab"],
+        "system_group": ["superstructure"],
+        "system": ["DS"],
+        "has_property": {"Pset_SlabCommon.ConstructionMethod": "cast_in_place"}
+      },
+      "then": {"category": "DS:cast_in_place_deck_slab"}
+    },
+    {
+      "id": "R0023",
+      "note": "Precast deck slab, post-tensioned.",
+      "when": {
+        "ifc_type": ["IfcSlab"],
+        "system_group": ["superstructure"],
+        "system": ["DS"],
+        "has_property": {"Pset_SlabCommon.ConstructionMethod": "precast"},
+        "has_property": {"Pset_SlabCommon.Tensioning": "post_tensioned"}
+      },
+      "then": {"category": "DS:precast_deck_slab_post_tensioned"}
+    },
+    {
+      "id": "R0024",
+      "note": "Deck pavement wearing course.",
+      "when": {
+        "ifc_type": ["IfcSlab", "IfcPavement", "IfcCourse"],
+        "system_group": ["deck"],
+        "system": ["PV"],
+        "has_property": {"Pset_CourseCommon.Layer": "surface_course"}
+      },
+      "then": {"category": "PV:pavement_asphalt_surface_course"}
+    },
+    {
+      "id": "R0025",
+      "note": "Waterproof bonding layer of the deck pavement.",
+      "when": {
+        "ifc_type": ["IfcSlab", "IfcCourse"],
+        "system_group": ["deck"],
+        "system": ["PV"],
+        "has_property": {"Pset_CourseCommon.Layer": "waterproof_bonding"}
+      },
+      "then": {"category": "PV:pavement_waterproof_bonding_layer"}
+    },
+    {
+      "id": "R0030",
+      "note": "Solid-web steel diaphragm.",
+      "when": {
+        "ifc_type": ["IfcPlate", "IfcMember"],
+        "system_group": ["superstructure"],
+        "system": ["DP"],
+        "axis": "transverse",
+        "has_property": {"Pset_MemberCommon.SectionForm": "solid_web"}
+      },
+      "then": {"category": "DP:steel_diaphragm_solid_web"}
+    },
+    {
+      "id": "R0031",
+      "note": "Truss-type steel diaphragm.",
+      "when": {
+        "ifc_type": ["IfcMember", "IfcPlate"],
+        "system_group": ["superstructure"],
+        "system": ["DP"],
+        "axis": "transverse",
+        "has_property": {"Pset_MemberCommon.SectionForm": "truss"}
+      },
+      "then": {"category": "DP:steel_diaphragm_truss"}
+    },
+    {
+      "id": "R0032",
+      "note": "End cross beam of a box girder.",
+      "when": {
+        "ifc_type": ["IfcBeam", "IfcMember"],
+        "system_group": ["superstructure"],
+        "system": ["DP"],
+        "axis": "transverse",
+        "has_property": {"Pset_MemberCommon.Position": "end"}
+      },
+      "then": {"category": "DP:diaphragm_end_cross_beam"}
+    },
+    {
+      "id": "R0040",
+      "note": "Pier column, circular or rectangular section.",
+      "when": {
+        "ifc_type": ["IfcColumn"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "axis": "vertical"
+      },
+      "then": {"category": "PA:pier_column"}
+    },
+    {
+      "id": "R0041",
+      "note": "Hollow pier shaft.",
+      "when": {
+        "ifc_type": ["IfcColumn"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "axis": "vertical",
+        "has_property": {"Pset_ColumnCommon.IsHollow": "TRUE"}
+      },
+      "then": {"category": "PA:pier_hollow"}
+    },
+    {
+      "id": "R0042",
+      "note": "Pier cap.",
+      "when": {
+        "ifc_type": ["IfcSlab", "IfcBeam"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "pier_cap"}
+      },
+      "then": {"category": "PA:pier_cap"}
+    },
+    {
+      "id": "R0043",
+      "note": "Gravity abutment body.",
+      "when": {
+        "ifc_type": ["IfcWall", "IfcFooting"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "abutment_body"}
+      },
+      "then": {"category": "PA:abutment_body"}
+    },
+    {
+      "id": "R0044",
+      "note": "Abutment wing wall.",
+      "when": {
+        "ifc_type": ["IfcWall"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "wing_wall"}
+      },
+      "then": {"category": "PA:abutment_wing"}
+    },
+    {
+      "id": "R0045",
+      "note": "Abutment backwall.",
+      "when": {
+        "ifc_type": ["IfcWall"],
+        "system_group": ["substructure"],
+        "system": ["PA"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "backwall"}
+      },
+      "then": {"category": "PA:abutment_backwall"}
+    },
+    {
+      "id": "R0050",
+      "note": "Spread footing.",
+      "when": {
+        "ifc_type": ["IfcFooting"],
+        "predefined_type": ["PAD_FOOTING", "STRIP_FOOTING"],
+        "system_group": ["substructure"],
+        "system": ["FD"]
+      },
+      "then": {"category": "FD:foundation_spread"}
+    },
+    {
+      "id": "R0051",
+      "note": "Pile cap.",
+      "when": {
+        "ifc_type": ["IfcFooting"],
+        "predefined_type": ["PILE_CAP"],
+        "system_group": ["substructure"],
+        "system": ["FD"]
+      },
+      "then": {"category": "FD:foundation_pile_cap"}
+    },
+    {
+      "id": "R0052",
+      "note": "Bored or driven pile.",
+      "when": {
+        "ifc_type": ["IfcPile"],
+        "system_group": ["substructure"],
+        "system": ["FD"],
+        "axis": "vertical"
+      },
+      "then": {"category": "FD:foundation_pile_shaft"}
+    },
+    {
+      "id": "R0053",
+      "note": "Caisson foundation.",
+      "when": {
+        "ifc_type": ["IfcFooting", "IfcCaisson"],
+        "predefined_type": ["CAISSON"],
+        "system_group": ["substructure"],
+        "system": ["FD"]
+      },
+      "then": {"category": "FD:foundation_caisson"}
+    },
+    {
+      "id": "R0054",
+      "note": "Gravity anchorage of a suspension bridge.",
+      "when": {
+        "ifc_type": ["IfcFooting", "IfcWall"],
+        "system_group": ["substructure"],
+        "system": ["FD"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "gravity_anchorage"}
+      },
+      "then": {"category": "FD:foundation_gravity_anchorage"}
+    },
+    {
+      "id": "R0060",
+      "note": "Pot bearing.",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.BearingType": "pot"}
+      },
+      "then": {"category": "BR:bearing_pot_rubber"}
+    },
+    {
+      "id": "R0061",
+      "note": "Spherical steel bearing.",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.BearingType": "spherical"}
+      },
+      "then": {"category": "BR:bearing_spherical_steel"}
+    },
+    {
+      "id": "R0062",
+      "note": "Laminated rubber bearing.",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.BearingType": "laminated_rubber"}
+      },
+      "then": {"category": "BR:bearing_laminated_rubber"}
+    },
+    {
+      "id": "R0063",
+      "note": "Fixed bearing (restraint by movement direction).",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.MovementConstraint": "fixed"}
+      },
+      "then": {"category": "BR:bearing_fixed"}
+    },
+    {
+      "id": "R0064",
+      "note": "Unidirectional movable bearing.",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.MovementConstraint": "unidirectional"}
+      },
+      "then": {"category": "BR:bearing_unidirectional_movable"}
+    },
+    {
+      "id": "R0065",
+      "note": "Bidirectional movable bearing.",
+      "when": {
+        "ifc_type": ["IfcBearing"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_BearingCommon.MovementConstraint": "bidirectional"}
+      },
+      "then": {"category": "BR:bearing_bidirectional_movable"}
+    },
+    {
+      "id": "R0066",
+      "note": "Bearing pedestal.",
+      "when": {
+        "ifc_type": ["IfcSlab", "IfcFooting"],
+        "system_group": ["bearing"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "bearing_pedestal"}
+      },
+      "then": {"category": "BR:bearing_pedestal"}
+    },
+    {
+      "id": "R0070",
+      "note": "Stay cable, parallel wire.",
+      "when": {
+        "ifc_type": ["IfcCable", "IfcTendon"],
+        "system_group": ["superstructure"],
+        "system": ["SC"],
+        "has_property": {"Pset_CableCommon.CableType": "parallel_wire"}
+      },
+      "then": {"category": "SC:stay_cable_parallel_wire"}
+    },
+    {
+      "id": "R0071",
+      "note": "Stay cable, parallel strand.",
+      "when": {
+        "ifc_type": ["IfcCable", "IfcTendon"],
+        "system_group": ["superstructure"],
+        "system": ["SC"],
+        "has_property": {"Pset_CableCommon.CableType": "parallel_strand"}
+      },
+      "then": {"category": "SC:stay_cable_parallel_strand"}
+    },
+    {
+      "id": "R0072",
+      "note": "Main cable strand of a suspension bridge.",
+      "when": {
+        "ifc_type": ["IfcCable"],
+        "system_group": ["superstructure"],
+        "system": ["MC"],
+        "has_property": {"Pset_CableCommon.CableRole": "main_cable"}
+      },
+      "then": {"category": "MC:main_cable_strand"}
+    },
+    {
+      "id": "R0073",
+      "note": "Tower saddle of a suspension bridge.",
+      "when": {
+        "ifc_type": ["IfcDiscreteAccessory", "IfcElementAssembly"],
+        "system_group": ["superstructure"],
+        "system": ["MC"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "tower_saddle"}
+      },
+      "then": {"category": "MC:main_cable_tower_saddle"}
+    },
+    {
+      "id": "R0074",
+      "note": "Suspender, parallel wire.",
+      "when": {
+        "ifc_type": ["IfcCable", "IfcTendon"],
+        "system_group": ["superstructure"],
+        "system": ["SU"],
+        "has_property": {"Pset_CableCommon.CableType": "parallel_wire"}
+      },
+      "then": {"category": "SU:suspender_parallel_wire"}
+    },
+    {
+      "id": "R0075",
+      "note": "Rigid suspender.",
+      "when": {
+        "ifc_type": ["IfcMember", "IfcCable"],
+        "system_group": ["superstructure"],
+        "system": ["SU"],
+        "has_property": {"Pset_CableCommon.CableType": "rigid"}
+      },
+      "then": {"category": "SU:suspender_rigid"}
+    },
+    {
+      "id": "R0080",
+      "note": "Modular expansion joint.",
+      "when": {
+        "ifc_type": ["IfcDiscreteAccessory", "IfcElementAssembly"],
+        "system_group": ["deck"],
+        "system": ["EJ"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "modular_expansion_joint"}
+      },
+      "then": {"category": "EJ:expansion_joint_modular"}
+    },
+    {
+      "id": "R0081",
+      "note": "Finger-plate expansion joint.",
+      "when": {
+        "ifc_type": ["IfcDiscreteAccessory", "IfcElementAssembly"],
+        "system_group": ["deck"],
+        "system": ["EJ"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "finger_plate_expansion_joint"}
+      },
+      "then": {"category": "EJ:expansion_joint_finger_plate"}
+    },
+    {
+      "id": "R0090",
+      "note": "Concrete crash barrier.",
+      "when": {
+        "ifc_type": ["IfcRailing", "IfcWall"],
+        "system_group": ["auxiliary"],
+        "system": ["RL"],
+        "has_property": {"Pset_RailingCommon.Material": "concrete"}
+      },
+      "then": {"category": "RL:railing_concrete_barrier"}
+    },
+    {
+      "id": "R0091",
+      "note": "Steel railing.",
+      "when": {
+        "ifc_type": ["IfcRailing"],
+        "system_group": ["auxiliary"],
+        "system": ["RL"],
+        "has_property": {"Pset_RailingCommon.Material": "steel"}
+      },
+      "then": {"category": "RL:railing_steel"}
+    },
+    {
+      "id": "R0092",
+      "note": "Pedestrian balustrade.",
+      "when": {
+        "ifc_type": ["IfcRailing"],
+        "predefined_type": ["BALUSTRADE"],
+        "system_group": ["auxiliary"],
+        "system": ["RL"]
+      },
+      "then": {"category": "RL:balustrade_pedestrian"}
+    },
+    {
+      "id": "R0100",
+      "note": "Deck scupper pipe.",
+      "when": {
+        "ifc_type": ["IfcPipeSegment", "IfcPipeFitting"],
+        "system_group": ["auxiliary"],
+        "system": ["DR"],
+        "has_property": {"Pset_PipeSegmentCommon.ComponentRole": "scupper"}
+      },
+      "then": {"category": "DR:drain_scupper_pipe"}
+    },
+    {
+      "id": "R0101",
+      "note": "Drainage manhole.",
+      "when": {
+        "ifc_type": ["IfcDistributionChamberElement", "IfcPipeFitting"],
+        "system_group": ["auxiliary"],
+        "system": ["DR"],
+        "has_property": {"Pset_ElementCommon.ComponentRole": "manhole"}
+      },
+      "then": {"category": "DR:drain_manhole"}
+    },
+    {
+      "id": "R0102",
+      "note": "Longitudinal drainage pipe.",
+      "when": {
+        "ifc_type": ["IfcPipeSegment"],
+        "system_group": ["auxiliary"],
+        "system": ["DR"],
+        "axis": "parallel"
+      },
+      "then": {"category": "DR:drain_longitudinal_pipe"}
+    },
+    {
+      "id": "R0110",
+      "note": "IfcBridgePart instances are aggregated into the level-2 structural system node rather than mapped to a component category.",
+      "when": {"ifc_type": ["IfcBridgePart", "IfcFacilityPart", "IfcSpatialStructureElement"]},
+      "then": {"category": null, "aggregate_into_system": true, "review_required": false}
+    }
+  ],
+  "side_rules": {
+    "description": "Derivation of LocCode level 4 (carriageway side) from the IFC model, as asked by Reviewer 3 (Methods 2).",
+    "input": "lateral offset of the element bounding-box centroid from the alignment centreline, in metres; sign convention: positive = left of the alignment direction",
+    "carriageway_definitions": "taken from the model's IfcBridgePart / IfcReferent entities carrying carriageway width and count; if absent, fall back to the design carriageway width in configs/<bridge>.yaml",
+    "bins": [
+      {"side": "median", "condition": "element centroid lies within the median strip"},
+      {"side": "left", "condition": "offset > +tolerance"},
+      {"side": "right", "condition": "offset < -tolerance"}
+    ],
+    "null_tolerance_m": 0.5,
+    "null_behaviour": "an element within +-null_tolerance_m of the centreline, or located in the median, is assigned a null level-4 value and routed to the exception pool; the side is NOT inferred from semantic similarity",
+    "note": "the tolerance value is a configuration parameter (configs/default.yaml: bpt.side_null_tolerance_m) and is reported in the hyperparameter table of Section 4.1.4"
+  },
+  "fallback": {
+    "no_rule_matched": "route to exception pool with reason=no_rule_matched",
+    "review_required": "route to exception pool; the instance may still contribute to semantic retrieval but cannot independently support a component-specific engineering conclusion"
+  }
+}
