@@ -7,8 +7,7 @@ not released (see [`../DATA_AVAILABILITY.md`](../DATA_AVAILABILITY.md)).
 ## What this repository alone gives you
 
 * The ontology `O_B` with its full class structure (4 / 15 / 378).
-* The rule set implementing Ψ (Eq. 5), including the worked example
-  Reviewer 2 asked for.
+* The rule set implementing Ψ (Eq. 5), including a worked example.
 * The seven-level LocCode and Eq. (12) matching, with the renormalisation
   semantics.
 * OHCA Stages 0–3, including the hard constraints that gate Eq. (13).

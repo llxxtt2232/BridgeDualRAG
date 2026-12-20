@@ -85,14 +85,13 @@ component taxonomy.
 | lifecycle | `replaced_at` |
 | cross-layer | `extracted_from`, `anchored_to`, `evidenced_by` |
 
-`cause` and `aggravate` are both in the causal category. An earlier version of
-Appendix B.1 placed `cause` under Maintenance and omitted `aggravate`; the
-revision aligns the prompt with §3.3.2.
+`cause` and `aggravate` are both in the causal category. The prompt in
+Appendix B.1 places only `cause` under Maintenance; the code aligns the
+predicate set with §3.3.2.
 
-`replaced_at` was added in revision for Reviewer 3, Methods 8: bearings,
-joints, cables and hangers are replaced during service, and the BPT node
-represents a *position-and-function* identity rather than a physical serial
-number.
+`replaced_at` models replacement during service: bearings, joints, cables and
+hangers are replaced, and the BPT node represents a *position-and-function*
+identity rather than a physical serial number.
 
 ## Regenerating
 

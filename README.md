@@ -6,20 +6,18 @@
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](#requirements)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-This repository accompanies the manuscript
+This repository accompanies the paper
 
 > X. Li, D. Wang, J. Yuan, Y. Pan, J. Liu, J.C.P. Cheng, A. Chen.
 > *Bridging the Semantic–Physical Identity Gap: A BIM-Physically Grounded
 > Dual-Tree Multimodal RAG Framework for Bridge Operation and Maintenance.*
-> Automation in Construction (AUTCON-D-26-06381).
 
 ---
 
 ## What is released, and what is not
 
-This repository was assembled in response to a reproducibility review. It is
-deliberately explicit about the boundary between released and unreleased
-material.
+This repository is deliberately explicit about the boundary between released
+and unreleased material.
 
 | Artefact | Status | Where |
 |---|---|---|
@@ -110,7 +108,7 @@ passed=170  failed=0  skipped=0
 
 ---
 
-## The two artefacts the reviewers asked for
+## Two core artefacts in detail
 
 ### 1. The mapping function Ψ (Eq. 5)
 
@@ -242,8 +240,7 @@ pip install -r requirements.txt
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Until the paper is published, please cite
-the manuscript by its submission number.
+See [`CITATION.cff`](CITATION.cff).
 
 ## License
 

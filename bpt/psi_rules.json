@@ -29,7 +29,7 @@
   "rules": [
     {
       "id": "R0001",
-      "note": "WORKED EXAMPLE (Reviewer 2). IfcBeam classified as a MAIN GIRDER. Reads: PredefinedType, containing IfcBridgePart, principal axis direction, Pset_BeamCommon.SectionForm. Consulted ontology class: SG:* (is_a StructuralComponent). Consulted relation: part_of -> BPT level-2 node.",
+      "note": "WORKED EXAMPLE. IfcBeam classified as a MAIN GIRDER. Reads: PredefinedType, containing IfcBridgePart, principal axis direction, Pset_BeamCommon.SectionForm. Consulted ontology class: SG:* (is_a StructuralComponent). Consulted relation: part_of -> BPT level-2 node.",
       "when": {
         "ifc_type": ["IfcBeam"],
         "predefined_type": ["GIRDER"],
@@ -616,7 +616,7 @@
     }
   ],
   "side_rules": {
-    "description": "Derivation of LocCode level 4 (carriageway side) from the IFC model, as asked by Reviewer 3 (Methods 2).",
+    "description": "Derivation of LocCode level 4 (carriageway side) from the IFC model.",
     "input": "lateral offset of the element bounding-box centroid from the alignment centreline, in metres; sign convention: positive = left of the alignment direction",
     "carriageway_definitions": "taken from the model's IfcBridgePart / IfcReferent entities carrying carriageway width and count; if absent, fall back to the design carriageway width in configs/<bridge>.yaml",
     "bins": [

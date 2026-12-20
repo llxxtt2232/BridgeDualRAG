@@ -57,8 +57,8 @@ def test_relations_are_unique():
 
 
 def test_cause_and_aggravate_are_causal():
-    """Appendix B.1 originally put ``cause`` under Maintenance and omitted
-    ``aggravate``; the revision moves both to the causal category."""
+    """``cause`` belongs to the causal category, not to Maintenance, and
+    ``aggravate`` is in the causal category as well."""
     causal = {p for p, _zh, _sig in S.RELATIONS["causal"]}
     maint = {p for p, _zh, _sig in S.RELATIONS["specification_maintenance"]}
     assert "cause" in causal and "aggravate" in causal
@@ -66,7 +66,7 @@ def test_cause_and_aggravate_are_causal():
 
 
 def test_replaced_at_relation_present():
-    """Added in revision for Reviewer 3, Methods 8 (replaced components)."""
+    """Replaced components are modelled with ``replaced_at``."""
     preds = {p for rels in S.RELATIONS.values() for p, _zh, _sig in rels}
     assert "replaced_at" in preds
 
@@ -107,7 +107,7 @@ def _beam(**kw) -> IfcElement:
 
 
 def test_ifcbeam_main_girder():
-    """Reviewer 2's worked example: IfcBeam classified as a main girder."""
+    """Worked example: IfcBeam classified as a main girder."""
     m = PsiMapper()
     el = _beam(properties={"Pset_BeamCommon.SectionForm": "steel_box_single_cell"})
     r = m.map(el)

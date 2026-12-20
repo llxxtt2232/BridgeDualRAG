@@ -1,7 +1,6 @@
 # Data availability
 
-This document states exactly what is released, what is not, and why. It
-corresponds to the Data Availability Statement of the manuscript.
+This document states exactly what is released, what is not, and why.
 
 ## Released in this repository
 
@@ -40,10 +39,9 @@ To reproduce the reported results, a replicator needs:
 1. A bridge O&M corpus with layout, tables and figures, plus the
    corresponding IFC 4.3 model whose element numbering matches the inspection
    records.
-2. A question set annotated with the four ground-truth elements described in
-   §4.1.1.1 of the manuscript (gold answer, atomic provenance list, target
-   component LocCodes, reasoning steps), plus the independent document-level
-   physical-correctness labels used by PP@5.
+2. A question set annotated with four ground-truth elements (gold answer,
+   atomic provenance list, target component LocCodes, reasoning steps), plus
+   the independent document-level physical-correctness labels used by PP@5.
 3. The six baselines, each configured as reported in the baseline
    configuration table of §4.1.2.
 
@@ -67,7 +65,7 @@ When the benchmark subset is released it will satisfy the following:
 The six bridge owners granted written permission for the use of the inspection
 records, assessment files and defect images in this research, and for the
 publication of anonymised derivatives. The permission letters are held by the
-corresponding author and are available to the editor on request.
+corresponding author and are available on request.
 
 ## Contact
 

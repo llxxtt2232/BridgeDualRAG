@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "BridgeDualRAG: BIM-grounded dual-tree multimodal retrieval-augmented generation for resolving semantic-physical identity mismatch in bridge operation and maintenance"
-message: "If you use this software, the ontology O_B or the mapping rule set, please cite the accompanying manuscript."
+message: "If you use this software, the ontology O_B or the mapping rule set, please cite the accompanying paper."
 type: software
 version: "1.0.0"
 date-released: "2026-12-11"
@@ -29,10 +29,6 @@ keywords:
   - multimodal knowledge graph
   - semantic-physical identity mismatch
   - spatial constraint
-identifiers:
-  - type: other
-    value: "AUTCON-D-26-06381"
-    description: "Manuscript number, Automation in Construction"
 preferred-citation:
   type: article
   title: "Bridging the Semantic-Physical Identity Gap: A BIM-Physically Grounded Dual-Tree Multimodal RAG Framework for Bridge Operation and Maintenance"
@@ -51,6 +47,4 @@ preferred-citation:
       given-names: Jack C.P.
     - family-names: Chen
       given-names: Airong
-  journal: "Automation in Construction"
   year: 2026
-  notes: "Under review (AUTCON-D-26-06381)"

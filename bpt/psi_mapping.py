@@ -22,7 +22,7 @@ A4   property sets   ``Pset_*Common`` and custom O&M property sets
 The rule set lives in ``psi_rules.json`` so that it can be released as
 supplementary material and inspected independently of the code.
 
-Worked example (the one Reviewer 2 asked for) — an ``IfcBeam`` classified as
+Worked example — an ``IfcBeam`` classified as
 a main girder:
 
 * **IFC attributes read**: ``IfcBeam.PredefinedType`` (``GIRDER``), the

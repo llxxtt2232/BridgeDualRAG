@@ -577,7 +577,7 @@ RELATIONS = {
         ("aggravate", "加剧", "AuxiliaryEntity → Defect"),
     ],
     "lifecycle": [
-        # Added in revision (Reviewer 3, Methods 8): replaced components.
+        # Replaced components: the BPT node is a position-and-function identity.
         ("replaced_at", "更换于", "StructuralComponent → AuxiliaryEntity(replacement)"),
     ],
     "cross_layer": [
