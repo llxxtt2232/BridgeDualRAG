@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from ohca.stage1_anchoring import AnchorState, EntityType, Mention
+from ohca.stage1_anchoring import EntityType
 
 
 @dataclass

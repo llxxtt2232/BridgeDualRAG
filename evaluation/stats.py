@@ -24,8 +24,8 @@ from __future__ import annotations
 
 import math
 import random
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Mapping, Sequence
 
 # --------------------------------------------------------------------------
 # Incomplete beta / F distribution (for ICC confidence intervals)
@@ -186,7 +186,7 @@ def bootstrap_mean(
     values: Sequence[float],
     n_resamples: int = 10000,
     confidence: float = 0.95,
-    seed: int = 20261211,
+    seed: int = 42,
 ) -> BootstrapResult:
     """Non-parametric bootstrap interval for a mean (percentile method)."""
     n = len(values)
@@ -214,7 +214,7 @@ def paired_bootstrap(
     b: Sequence[float],
     n_resamples: int = 10000,
     confidence: float = 0.95,
-    seed: int = 20261211,
+    seed: int = 42,
 ) -> BootstrapResult:
     """Paired bootstrap interval for ``mean(a) - mean(b)``."""
     if len(a) != len(b):
@@ -222,7 +222,7 @@ def paired_bootstrap(
     n = len(a)
     if n == 0:
         return BootstrapResult(0.0, 0.0, 0.0, 0.0, 0)
-    diffs = [x - y for x, y in zip(a, b)]
+    diffs = [x - y for x, y in zip(a, b, strict=False)]
     point = sum(diffs) / n
     rng = random.Random(seed)
     means = []
@@ -241,7 +241,7 @@ def paired_bootstrap(
 
 
 def paired_bootstrap_p(a: Sequence[float], b: Sequence[float],
-                       n_resamples: int = 10000, seed: int = 20261211) -> float:
+                       n_resamples: int = 10000, seed: int = 42) -> float:
     """Two-sided paired bootstrap p-value for ``mean(a) - mean(b) = 0``.
 
     Uses the standard shift-to-null bootstrap: the observed mean difference is
@@ -250,7 +250,7 @@ def paired_bootstrap_p(a: Sequence[float], b: Sequence[float],
     """
     if len(a) != len(b) or not a:
         return 1.0
-    diffs = [x - y for x, y in zip(a, b)]
+    diffs = [x - y for x, y in zip(a, b, strict=False)]
     n = len(diffs)
     obs = sum(diffs) / n
     centred = [d - obs for d in diffs]
@@ -270,7 +270,7 @@ def stratified_bootstrap_weighted(
     sizes: Mapping[str, int],
     n_resamples: int = 10000,
     confidence: float = 0.95,
-    seed: int = 20261211,
+    seed: int = 42,
 ) -> BootstrapResult:
     """Stratified bootstrap for a sample-weighted aggregate (ORR, OAM).
 
@@ -409,7 +409,7 @@ def paired_table(
     ps = [float(r[p_key]) for r in rows]
     adj = holm_bonferroni(ps)
     out = []
-    for r, pa in zip(rows, adj):
+    for r, pa in zip(rows, adj, strict=False):
         d = dict(r)
         d["p_holm"] = pa
         d["significant"] = pa < alpha

@@ -19,10 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from bpt.build_bpt import build_bpt, save_report  # noqa: E402
-from dst.tree import build_dst  # noqa: E402
 from dst.layout_parse import load_parsed  # noqa: E402
-from mmkg.subgraph import build_local_subgraph  # noqa: E402
-from ohca.pipeline import run_ohca  # noqa: E402
+from dst.tree import build_dst  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

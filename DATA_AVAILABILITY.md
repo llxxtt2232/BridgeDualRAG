@@ -42,8 +42,8 @@ To reproduce the reported results, a replicator needs:
 2. A question set annotated with four ground-truth elements (gold answer,
    atomic provenance list, target component LocCodes, reasoning steps), plus
    the independent document-level physical-correctness labels used by PP@5.
-3. The six baselines, each configured as reported in the baseline
-   configuration table of §4.1.2.
+3. The eight baselines, each configured with the same validation tuning
+   budget.
 
 The record schema in `data/schema/benchmark.schema.json` specifies the exact
 field layout a substitute benchmark must satisfy, so that the released
@@ -64,11 +64,11 @@ When the benchmark subset is released it will satisfy the following:
 
 The six bridge owners granted written permission for the use of the inspection
 records, assessment files and defect images in this research, and for the
-publication of anonymised derivatives. The permission letters are held by the
-corresponding author and are available on request.
+publication of anonymised derivatives. The permission records are held by the
+data custodians and are available upon approval.
 
-## Contact
+## Access requests
 
-Requests for the corpus or the benchmark should be addressed to the
-corresponding author: Dalei Wang (wangdalei@tongji.edu.cn), College of Civil
-Engineering, Tongji University.
+Requests for controlled access to the corpus or the benchmark require
+bridge-owner approval and a formal data-use agreement. No personally
+identifiable inspection-worker data are included in this repository.

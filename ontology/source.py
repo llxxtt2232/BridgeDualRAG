@@ -6,7 +6,7 @@ BridgeDualRAG. ``build_ontology.py`` reads it and emits two artefacts:
 * ``O_B.ttl``  — OWL 2 DL in Turtle serialisation (supplementary material)
 * ``O_B.json`` — the same content as a plain JSON tree, consumed at runtime
 
-Structure (Section 3.2.2 / Appendix E of the paper)::
+Structure (Section 3.2.2 of the paper)::
 
     O_B
     ├── StructuralComponent   (15 structural systems → 378 component categories)

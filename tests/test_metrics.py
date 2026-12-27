@@ -29,10 +29,9 @@ from evaluation.protocol import (
     map_node_to_units,
     mrr,
     ndcg_at_k,
-    precision_at_5 as proto_p5,
     recall_at_k,
 )
-
+from evaluation.protocol import precision_at_5 as proto_p5
 
 # --------------------------------------------------------------------------
 # Normalisation

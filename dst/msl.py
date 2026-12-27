@@ -26,8 +26,8 @@ entities, but it does not merge or overwrite the associated source evidence.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Iterable, Sequence
 
 
 @dataclass(frozen=True)
@@ -104,7 +104,7 @@ class MSL:
 def make_unit_id(document: str, msl_id: str, index: int, content: str) -> str:
     """Deterministic, globally unique evidence node identifier."""
     digest = hashlib.sha1(
-        f"{document}|{msl_id}|{index}|{content}".encode("utf-8")
+        f"{document}|{msl_id}|{index}|{content}".encode()
     ).hexdigest()[:12]
     return f"evi_{digest}"
 

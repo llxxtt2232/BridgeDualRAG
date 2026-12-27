@@ -21,12 +21,11 @@ from ohca.stage1_anchoring import (
 from ohca.stage2_fusion import (
     DEFAULT_COEFFICIENTS,
     FusionThresholds,
-    fusion_score,
     fuse_within_cluster,
+    fusion_score,
     hard_constraints_satisfied,
     should_merge,
 )
-
 
 # --------------------------------------------------------------------------
 # Fixtures

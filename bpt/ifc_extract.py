@@ -15,7 +15,8 @@ separately.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Sequence
+from collections.abc import Iterable, Sequence
+from typing import Any
 
 from .psi_mapping import IfcElement
 
@@ -61,7 +62,7 @@ def classify_axis(direction: Sequence[float], alignment_dir: Sequence[float],
 
     d = _norm(direction)
     a = _norm(alignment_dir)
-    dot = sum(x * y for x, y in zip(d, a))
+    dot = sum(x * y for x, y in zip(d, a, strict=False))
     if abs(d[2]) > 1.0 - tol:
         return "vertical"
     return "parallel" if abs(dot) >= 1.0 - tol else "transverse"

@@ -626,7 +626,7 @@
     ],
     "null_tolerance_m": 0.5,
     "null_behaviour": "an element within +-null_tolerance_m of the centreline, or located in the median, is assigned a null level-4 value and routed to the exception pool; the side is NOT inferred from semantic similarity",
-    "note": "the tolerance value is a configuration parameter (configs/default.yaml: bpt.side_null_tolerance_m) and is reported in the hyperparameter table of Section 4.1.4"
+    "note": "the tolerance value is a configuration parameter (configs/default.yaml: bpt.side_null_tolerance_m) and is reported in the configuration file configs/default.yaml"
   },
   "fallback": {
     "no_rule_matched": "route to exception pool with reason=no_rule_matched",

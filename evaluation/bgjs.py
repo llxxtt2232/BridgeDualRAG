@@ -16,13 +16,12 @@ agreement, average measures.
 
 from __future__ import annotations
 
-import json
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable, Mapping, Sequence
 
-from evaluation.metrics import BGJS_DIMENSIONS, EXPERT_DIMENSIONS, LLM_JUDGE_DIMENSIONS, bgjs
+from evaluation.metrics import EXPERT_DIMENSIONS, LLM_JUDGE_DIMENSIONS, bgjs
 
 JUDGE_PROMPT = Path(__file__).resolve().parent.parent / "mmkg" / "prompts_zh" / "06_llm_judge.txt"
 
@@ -76,14 +75,14 @@ def round_robin_assign(n_samples: int, n_raters: int) -> list[int]:
     return [i % n_raters for i in range(n_samples)]
 
 
-def cross_review_subset(n_samples: int, fraction: float = 0.20, seed: int = 20261211) -> list[int]:
+def cross_review_subset(n_samples: int, fraction: float = 0.20, seed: int = 42) -> list[int]:
     """Indices of the random subset cross-reviewed by all raters."""
     rng = random.Random(seed)
     k = round(n_samples * fraction)
     return sorted(rng.sample(range(n_samples), k))
 
 
-def blinded_order(n_samples: int, seed: int = 20261211) -> list[int]:
+def blinded_order(n_samples: int, seed: int = 42) -> list[int]:
     """Shuffled presentation order, so that method identity cannot be inferred
     from position."""
     rng = random.Random(seed)

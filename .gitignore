@@ -30,6 +30,7 @@ htmlcov/
 data/raw/
 data/bridge/
 data/benchmark/
+data/parsed/
 *.ifc
 *.ifczip
 .env

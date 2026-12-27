@@ -22,19 +22,19 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from evaluation.metrics import (
     RECALL_K,
-    TASK_SIZES,
     QuestionResult,
     aggregate,
     evidence_f1,
     exact_match,
     keyword_f1,
 )
-from evaluation.protocol import RetrievedItem, recall_at_k, mrr, ndcg_at_k, precision_at_5
+from evaluation.protocol import RetrievedItem, mrr, ndcg_at_k, precision_at_5, recall_at_k
 from evaluation.stats import holm_bonferroni, paired_proportion
 
 
@@ -123,7 +123,7 @@ def paired_tests(
         rows.append({"task": task, "n": n, "b": b, "c": c,
                      "delta": r["delta"], "lo": r["lo"], "hi": r["hi"], "p": r["p"]})
     ps = [row["p"] for row in rows]
-    for row, pa in zip(rows, holm_bonferroni(ps)):
+    for row, pa in zip(rows, holm_bonferroni(ps), strict=False):
         row["p_holm"] = pa
         row["significant"] = pa < 0.05
     return rows

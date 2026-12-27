@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bridgedualrag"
 version = "1.0.0"
-description = "BIM-grounded dual-tree multimodal RAG for bridge operation and maintenance"
+description = "BIM-Grounded Dual-Tree Multimodal Retrieval-Augmented Generation for Resolving Semantic–Physical Identity Mismatch in Bridge O&M"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Xuetong Li" }, { name = "Dalei Wang", email = "wangdalei@tongji.edu.cn" }]
+authors = [{ name = "BridgeDualRAG contributors" }]
 keywords = [
   "retrieval-augmented generation",
   "bridge operation and maintenance",
@@ -37,7 +37,7 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<org>/BridgeDualRAG"
+Homepage = "https://github.com/llxxtt2232/BridgeDualRAG"
 
 [tool.setuptools]
 packages = [

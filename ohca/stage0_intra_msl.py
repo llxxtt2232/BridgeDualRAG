@@ -36,8 +36,8 @@ for ``AuxiliaryEntity`` they are empty and no spatial anchoring is performed.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Mapping, Sequence
 
 from bpt.loccode import LocCode
 from ohca.stage1_anchoring import EntityType, Mention

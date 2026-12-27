@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+
+from ohca.stage1_anchoring import BPTNode
 
 from .ifc_extract import extract_elements
 from .loccode import LocCode
 from .psi_mapping import PsiMapper
 from .topology import BridgePhysicalTree, derive_lateral_relations
-from ohca.stage1_anchoring import BPTNode
 
 
 def build_bpt(
@@ -41,7 +41,7 @@ def build_bpt(
     bboxes: dict[str, Any] = {}
     exception_pool: list[dict] = []
 
-    for el, res in zip(elements, results):
+    for el, res in zip(elements, results, strict=False):
         if res.aggregate_into_system:
             continue
         if res.review_required or res.category is None:

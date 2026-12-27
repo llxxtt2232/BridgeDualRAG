@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from tests import _pytest_shim  # noqa: E402
 
-_pytest_shim.install()
+_pytest_shim.install(force=True)
 
 MODULES = [
     "tests.test_ontology",

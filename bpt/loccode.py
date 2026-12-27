@@ -31,8 +31,8 @@ primitives it needs.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field, replace
-from typing import Iterable, Sequence
 
 N_LEVELS = 7
 
@@ -47,8 +47,8 @@ LEVEL_NAMES = (
 )
 
 #: Default level weights w_k of Eq. (12). These are *examples*: the values
-#: used in the paper are reported in the hyperparameter table of Section
-#: 4.1.4 and should be read from configuration, not hard-coded here.
+#: used in the reported experiments are listed in Supplementary
+#: Table S12 and should be read from configuration, not hard-coded here.
 DEFAULT_LEVEL_WEIGHTS: tuple[float, ...] = (1.0, 0.9, 0.9, 0.8, 1.0, 0.9, 0.6)
 
 _NULL_TOKENS = frozenset({"", "-", "null", "none", "n/a", "na", "unknown", "未知", "无"})
@@ -94,7 +94,7 @@ class LocCode:
     # ---- construction ---------------------------------------------------
 
     @classmethod
-    def from_sequence(cls, values: Sequence[str | None] | None) -> "LocCode":
+    def from_sequence(cls, values: Sequence[str | None] | None) -> LocCode:
         """Build from a sequence, padding short input with nulls."""
         vals = list(values or [])
         if len(vals) > N_LEVELS:
@@ -103,13 +103,13 @@ class LocCode:
         return cls(tuple(vals))
 
     @classmethod
-    def parse(cls, text: str | None, sep: str = "/") -> "LocCode":
+    def parse(cls, text: str | None, sep: str = "/") -> LocCode:
         """Parse ``"a/b/c"`` style text; missing levels become null."""
         if text is None:
             return cls()
         return cls.from_sequence(text.split(sep))
 
-    def with_level(self, index: int, value: str | None) -> "LocCode":
+    def with_level(self, index: int, value: str | None) -> LocCode:
         """Return a copy with one level replaced (0-based ``index``)."""
         if not 0 <= index < N_LEVELS:
             raise IndexError(f"level index out of range: {index}")
@@ -117,7 +117,7 @@ class LocCode:
         lv[index] = value
         return replace(self, levels=tuple(lv))
 
-    def filled(self, other: "LocCode") -> "LocCode":
+    def filled(self, other: LocCode) -> LocCode:
         """Return a copy where null levels are taken from ``other``.
 
         Used for prefix inheritance in query intent decoupling
@@ -125,7 +125,7 @@ class LocCode:
         bridge identifier is completed from query context or session
         metadata.
         """
-        lv = [a if a is not None else b for a, b in zip(self.levels, other.levels)]
+        lv = [a if a is not None else b for a, b in zip(self.levels, other.levels, strict=False)]
         return replace(self, levels=tuple(lv))
 
     # ---- inspection -----------------------------------------------------
@@ -171,7 +171,7 @@ class LocCode:
 
     # ---- comparison -----------------------------------------------------
 
-    def shared_levels(self, other: "LocCode") -> tuple[int, ...]:
+    def shared_levels(self, other: LocCode) -> tuple[int, ...]:
         """Ω_ip of Eq. (12): levels available on *both* sides."""
         return tuple(
             i
@@ -180,19 +180,19 @@ class LocCode:
             and _norm_key(other.levels[i]) is not None
         )
 
-    def level_match(self, other: "LocCode", index: int) -> bool:
+    def level_match(self, other: LocCode, index: int) -> bool:
         """Indicator I(l̂_ik = l^p_k) of Eq. (12) at one level."""
         a, b = _norm_key(self.levels[index]), _norm_key(other.levels[index])
         return a is not None and b is not None and a == b
 
-    def matches(self, other: "LocCode", levels: Iterable[int] | None = None) -> bool:
+    def matches(self, other: LocCode, levels: Iterable[int] | None = None) -> bool:
         """True if every level in ``levels`` (default: shared) matches."""
         idx = tuple(self.shared_levels(other)) if levels is None else tuple(levels)
         if not idx:
             return False
         return all(self.level_match(other, i) for i in idx)
 
-    def conflicts_with(self, other: "LocCode") -> tuple[int, ...]:
+    def conflicts_with(self, other: LocCode) -> tuple[int, ...]:
         """Levels present on both sides but with different values."""
         return tuple(
             i
@@ -209,10 +209,10 @@ class LocCode:
         return sep.join("" if v is None else v for v in self.levels)
 
     def to_dict(self) -> dict[str, str | None]:
-        return {name: v for name, v in zip(LEVEL_NAMES, self.levels)}
+        return {name: v for name, v in zip(LEVEL_NAMES, self.levels, strict=False)}
 
     @classmethod
-    def from_dict(cls, data: dict[str, str | None]) -> "LocCode":
+    def from_dict(cls, data: dict[str, str | None]) -> LocCode:
         return cls(tuple(data.get(name) for name in LEVEL_NAMES))
 
     def __str__(self) -> str:  # pragma: no cover - convenience only

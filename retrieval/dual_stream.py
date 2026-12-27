@@ -23,8 +23,8 @@ supplementary anchors that also enter the constrained multi-hop expansion.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Iterable, Mapping, Sequence
 
 from bpt.loccode import LocCode, weighted_match_score
 from ohca.stage1_anchoring import BPTNode
@@ -143,7 +143,7 @@ def _cosine(a, b) -> float:
     """Cosine similarity for sequence-like vectors."""
     if a is None or b is None:
         return 0.0
-    dot = sum(x * y for x, y in zip(a, b))
+    dot = sum(x * y for x, y in zip(a, b, strict=False))
     na = sum(x * x for x in a) ** 0.5
     nb = sum(y * y for y in b) ** 0.5
     return dot / (na * nb) if na and nb else 0.0

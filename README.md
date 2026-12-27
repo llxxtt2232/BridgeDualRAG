@@ -1,6 +1,6 @@
 # BridgeDualRAG
 
-**BIM-grounded dual-tree multimodal retrieval-augmented generation for resolving semantic–physical identity mismatch in bridge operation and maintenance**
+**BIM-Grounded Dual-Tree Multimodal Retrieval-Augmented Generation for Resolving Semantic–Physical Identity Mismatch in Bridge O&M**
 
 [![tests](https://img.shields.io/badge/tests-170%20passing-brightgreen)](#testing)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](#requirements)
@@ -8,9 +8,7 @@
 
 This repository accompanies the paper
 
-> X. Li, D. Wang, J. Yuan, Y. Pan, J. Liu, J.C.P. Cheng, A. Chen.
-> *Bridging the Semantic–Physical Identity Gap: A BIM-Physically Grounded
-> Dual-Tree Multimodal RAG Framework for Bridge Operation and Maintenance.*
+> *BIM-Grounded Dual-Tree Multimodal Retrieval-Augmented Generation for Resolving Semantic–Physical Identity Mismatch in Bridge O&M*
 
 ---
 
@@ -44,7 +42,7 @@ The core modules have **no third-party dependencies**. Everything except IFC
 parsing and the LLM/OCR interfaces runs on the Python standard library.
 
 ```bash
-git clone <this-repo> && cd BridgeDualRAG
+git clone https://github.com/llxxtt2232/BridgeDualRAG.git && cd BridgeDualRAG
 
 # 1. verify the ontology counts and regenerate the artefacts
 python -m ontology.build_ontology
@@ -95,7 +93,7 @@ passed=170  failed=0  skipped=0
 
 | Package | Paper section | Contents |
 |---|---|---|
-| [`ontology/`](ontology) | §3.2.2(2), Appendix E | `O_B` source of truth, TTL/JSON builders, count assertions |
+| [`ontology/`](ontology) | §3.2.2(2) | `O_B` source of truth, TTL/JSON builders, count assertions |
 | [`bpt/`](bpt) | §3.2.2 | LocCode, Ψ rule engine, IFC extraction interface, BPT topology |
 | [`dst/`](dst) | §3.2.1 | Layout parsing interface, DST, MSL decomposition |
 | [`mmkg/`](mmkg) | §3.3 | Three-task decoupled extraction, local subgraphs, evidence layer, Chinese prompts |
@@ -168,11 +166,11 @@ pool** — the category is never guessed from semantic similarity.
 ```python
 from evaluation.stats import paired_proportion, holm_bonferroni, icc_ci
 
-# S-F Recall@5 vs BookRAG: +1.5 pp on 1,200 questions
+# Illustrative non-significant paired-proportion comparison
 r = paired_proportion(b=60, c=42, n=1200)
 # {'delta': 0.015, 'lo': -0.001, 'hi': 0.031, 'p': 0.0918, ...}  -> not significant
 
-# ICC(2,k) = 0.87 on 1,188 cross-reviewed items, 3 raters
+# ICC(2,1) = 0.87 and ICC(2,3) = 0.953 on 1,188 cross-reviewed items, 3 raters
 lo, hi = icc_ci(0.87, n=1188, k=3)     # (0.858, 0.881)
 ```
 
@@ -247,7 +245,7 @@ See [`CITATION.cff`](CITATION.cff).
 MIT — see [`LICENSE`](LICENSE). The ontology `O_B` and the rule set
 `psi_rules.json` are released under the same licence.
 
-## Contact
+## Access requests
 
-Corresponding author: Dalei Wang (wangdalei@tongji.edu.cn), College of Civil
-Engineering, Tongji University.
+Controlled access to the raw infrastructure data requires bridge-owner approval
+and a formal data-use agreement. See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md).

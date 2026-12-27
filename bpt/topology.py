@@ -19,11 +19,12 @@ entities (``IfcRelConnects``), and support-point locations — and are used
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Iterable, Sequence
+
+from ohca.stage1_anchoring import BPTNode
 
 from .loccode import LocCode
-from ohca.stage1_anchoring import BPTNode
 
 #: Hierarchy of Eq. (7).
 LEVEL_HIERARCHY = (

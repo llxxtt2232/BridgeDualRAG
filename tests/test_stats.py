@@ -1,4 +1,8 @@
-"""Tests for the statistical testing protocol (Section 4.1.5)."""
+"""Tests for the statistical testing protocol (Section 4.1.5).
+
+The discordant-pair counts and sample sizes below are synthetic self-check
+inputs for the estimators, not the reported evaluation values.
+"""
 
 from __future__ import annotations
 
@@ -18,7 +22,6 @@ from evaluation.stats import (
     stratified_bootstrap_weighted,
 )
 
-
 # --------------------------------------------------------------------------
 # McNemar
 # --------------------------------------------------------------------------
@@ -36,9 +39,9 @@ def test_mcnemar_extreme_is_small():
 
 
 def test_mcnemar_matches_reference_values():
-    """Values used in the paper's Table S2."""
+    """Reference discordant-pair counts for McNemar's exact test."""
     assert mcnemar_exact_p(225, 69) < 1e-19
-    assert mcnemar_exact_p(60, 42) > 0.05      # the non-significant S-F case
+    assert mcnemar_exact_p(60, 42) > 0.05      # an illustrative non-significant case
     assert mcnemar_exact_p(75, 46) < 0.05
 
 
@@ -54,7 +57,7 @@ def test_paired_proportion_interval_excludes_zero_for_large_effect():
 
 
 def test_paired_proportion_interval_includes_zero_for_small_effect():
-    """S-F Recall@5 vs BookRAG: +1.5 pp, not significant."""
+    """Illustrative non-significant paired-proportion case."""
     r = paired_proportion(60, 42, 1200)
     assert r["lo"] < 0.0 < r["hi"]
 
@@ -155,7 +158,7 @@ def test_holm_empty():
 
 
 def test_holm_matches_paper_table():
-    """The paper's S2 table: 12 comparisons, one non-significant."""
+    """Twelve task-level paired comparisons, one non-significant."""
     ps = [9.18e-02, 1.06e-02, 1.85e-20, 1.79e-07, 5.03e-06, 3.43e-04,
           1.58e-02, 5.17e-03, 1.12e-18, 4.59e-09, 2.53e-05, 1.74e-03]
     adj = holm_bonferroni(ps)
@@ -207,7 +210,7 @@ def test_icc_ci_brackets_point():
 
 
 def test_icc_ci_matches_paper_value():
-    """The reported ICC(2,k) = 0.87, 95% CI [0.858, 0.881]."""
+    """The reported ICC(2,1) = 0.87, 95% CI [0.858, 0.881]."""
     lo, hi = icc_ci(0.87, n=1188, k=3)
     assert lo == pytest.approx(0.858, abs=0.002)
     assert hi == pytest.approx(0.881, abs=0.002)

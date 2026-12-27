@@ -14,7 +14,8 @@ from __future__ import annotations
 import math
 import sys
 import traceback
-from typing import Any, Callable, Iterable
+from collections.abc import Callable, Iterable
+from typing import Any
 
 
 class _Skip(Exception):
@@ -44,7 +45,7 @@ class _Raises:
         self.match = match
         self.value: BaseException | None = None
 
-    def __enter__(self) -> "_Raises":
+    def __enter__(self) -> _Raises:
         return self
 
     def __exit__(self, exc_type, exc, tb) -> bool:
@@ -104,14 +105,23 @@ def skip(reason: str = "") -> None:
 mark = _Mark()
 
 
-def install() -> None:
-    """Register this module as ``pytest`` if the real package is absent."""
-    if "pytest" in sys.modules:
-        return
-    try:
-        import pytest  # noqa: F401
-    except ImportError:
-        sys.modules["pytest"] = sys.modules[__name__]
+def install(*, force: bool = False) -> None:
+    """Register this module as ``pytest`` when the real package is absent.
+
+    The dependency-free runner passes ``force=True`` so that its shim semantics
+    (``__parametrize__``) apply even if the real pytest package is installed;
+    ``pytest -q`` uses the real package via ``conftest.py``.
+    """
+    if not force:
+        if "pytest" in sys.modules:
+            return
+        try:
+            import pytest  # noqa: F401
+        except ImportError:
+            pass
+        else:
+            return
+    sys.modules["pytest"] = sys.modules[__name__]
 
 
 # --------------------------------------------------------------------------
@@ -134,7 +144,7 @@ def run_module(module: Any, verbose: bool = True) -> tuple[int, int, int]:
         pnames = [] if params is None else params[0]
         for case in cases:
             label = name + ("" if not pnames else "[" + ",".join(map(str, case)) + "]")
-            kwargs = dict(zip(pnames, case))
+            kwargs = dict(zip(pnames, case, strict=False))
             try:
                 fn(**kwargs)
                 passed += 1

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pytest
 
@@ -11,7 +10,6 @@ from bpt.psi_mapping import IfcElement, PsiMapper, validate_rules
 from bpt.psi_rules_check import load_spec
 from ontology import source as S
 from ontology.build_ontology import build_json, build_ttl, check_counts
-
 
 # --------------------------------------------------------------------------
 # Ontology structure

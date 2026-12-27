@@ -67,7 +67,7 @@ masked by a compensating change elsewhere:
 | EJ 伸缩缝系统 | 24 |
 | RL 栏杆护栏系统 | 26 |
 | DR 排水系统 | 32 |
-| **合计** | **378** |
+| **Total** | **378** |
 
 Sub-element vocabulary (level 7) is kept **separate** in
 `source.SUBELEMENTS`, because it is a position vocabulary rather than a

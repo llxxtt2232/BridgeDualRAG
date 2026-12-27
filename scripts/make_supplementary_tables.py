@@ -5,8 +5,8 @@
         --out supplementary/
 
 Produces:
-  * Table S1 — run-to-run variance across seeds
-  * Table S2 — paired tests with Holm correction
+  * seed_variance.json — mean and sample SD across random seeds
+  * paired_tests.json — paired tests with Holm correction
 """
 
 from __future__ import annotations
@@ -20,11 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from evaluation.run_eval import load_jsonl, paired_tests, score_record  # noqa: E402
-from evaluation.stats import holm_bonferroni  # noqa: E402
 
 
 def seed_table(records: list[dict], seeds: list[str]) -> dict:
-    """Table S1: mean and standard deviation across seeds."""
+    """Mean and sample standard deviation across random seeds."""
     from evaluation.metrics import aggregate
 
     by_seed: dict[str, list[dict]] = {}
@@ -62,16 +61,16 @@ def main(argv: list[str] | None = None) -> int:
     base = load_jsonl(args.baseline)
 
     s1 = seed_table(ours, [])
-    (out / "TableS1_seed_variance.json").write_text(
+    (out / "seed_variance.json").write_text(
         json.dumps(s1, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"wrote {out / 'TableS1_seed_variance.json'}")
+    print(f"wrote {out / 'seed_variance.json'}")
 
     s2 = paired_tests(ours, base)
-    (out / "TableS2_paired_tests.json").write_text(
+    (out / "paired_tests.json").write_text(
         json.dumps(s2, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"wrote {out / 'TableS2_paired_tests.json'}")
+    print(f"wrote {out / 'paired_tests.json'}")
     for row in s2:
         flag = "significant" if row["significant"] else "NOT significant"
         print(f"  {row['task']}: delta={row['delta']:+.4f} "

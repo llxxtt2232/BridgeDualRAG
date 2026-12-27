@@ -45,9 +45,10 @@ form cannot be resolved, is **not** guessed from semantic similarity.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_RULES_PATH = HERE / "psi_rules.json"

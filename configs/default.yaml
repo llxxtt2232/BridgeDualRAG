@@ -1,13 +1,13 @@
 # Hyperparameters for BridgeDualRAG.
 #
-# The values below are the DEFAULTS OF THIS CODEBASE. The values actually used
-# in the paper are reported in the hyperparameter table of Section 4.1.4; set
-# them here before reproducing the reported numbers.
+# The values below are the frozen configuration reported in Supplementary
+# Table S12; they are also the defaults of this codebase.
 #
 # All thresholds were selected by grid search on the validation set only
 # (Section 4.1.1.2). The test set was never used for tuning.
 
-seed: 20261211
+seed: 42
+seeds: [42, 123, 2026]          # three independent runs
 n_seeds: 3                      # independent runs for LLM-dependent stages
 
 # ---------------------------------------------------------------- dual trees

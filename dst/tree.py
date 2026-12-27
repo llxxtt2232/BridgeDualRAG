@@ -9,8 +9,8 @@ engineering content are designated Multimodal Semantic Leaves (MSLs).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable, Iterator
 
 
 @dataclass
@@ -25,7 +25,7 @@ class HeadingNode:
     parent: str | None = None
     is_msl: bool = False
 
-    def path(self, by_id: dict[str, "HeadingNode"]) -> tuple[str, ...]:
+    def path(self, by_id: dict[str, HeadingNode]) -> tuple[str, ...]:
         """Ancestor path, used as a spatial prior during extraction."""
         out: list[str] = []
         cur: HeadingNode | None = self

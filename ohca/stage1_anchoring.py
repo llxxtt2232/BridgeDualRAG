@@ -38,9 +38,9 @@ verification.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Iterable, Mapping, Sequence
 
 from bpt.loccode import (
     DEFAULT_LEVEL_WEIGHTS,
@@ -125,7 +125,7 @@ class AnchorThresholds:
     """Anchoring thresholds, selected by grid search on the validation set.
 
     The values below are *defaults for the code*; the values actually used in
-    the paper are reported in the hyperparameter table of Section 4.1.4 and
+    the reported experiments are listed in Supplementary Table S12 and
     should be supplied from configuration.
     """
 

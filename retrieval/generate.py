@@ -21,9 +21,10 @@ Two verifiable constraints are enforced via system prompts:
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 PROMPT = Path(__file__).resolve().parent.parent / "mmkg" / "prompts_zh" / "05_traceable_generation.txt"
 

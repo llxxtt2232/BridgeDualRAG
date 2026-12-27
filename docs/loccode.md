@@ -70,8 +70,7 @@ binned against the carriageway definitions carried by the model's
 * within ±tolerance, or in the median → `null`, routed to the exception pool
 
 The tolerance is a configuration parameter
-(`configs/default.yaml: bpt.side_null_tolerance_m`) and is reported in the
-hyperparameter table of §4.1.4.
+(`configs/default.yaml: bpt.side_null_tolerance_m`).
 
 ## Why not IFC 4.3 linear referencing?
 

@@ -22,13 +22,13 @@ false-positive alignment, because in engineering O&M applications a
 false-positive merge is more harmful than retaining duplicate mentions.
 
 Coefficient values below are *defaults for the code*; the values used in the
-paper are reported in the hyperparameter table of Section 4.1.4.
+reported experiments are listed in Supplementary Table S12.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Mapping, Sequence
 
 from ohca.stage1_anchoring import AnchorState, EntityType, Mention
 
@@ -48,7 +48,7 @@ class FusionCoefficients:
     def as_tuple(self) -> tuple[float, float, float, float]:
         return (self.alpha, self.beta, self.gamma, self.delta)
 
-    def normalised(self) -> "FusionCoefficients":
+    def normalised(self) -> FusionCoefficients:
         total = self.alpha + self.beta + self.gamma + self.delta
         if total <= 0:
             return self
