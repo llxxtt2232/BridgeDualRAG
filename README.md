@@ -249,3 +249,16 @@ MIT — see [`LICENSE`](LICENSE). The ontology `O_B` and the rule set
 
 Controlled access to the raw infrastructure data requires bridge-owner approval
 and a formal data-use agreement. See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md).
+
+
+---
+
+## A note on maintenance
+
+**English.** This repository is maintained by PhD students around a full
+research and teaching workload. Updates and uploads are done in spare time,
+so response latency is expected — please be patient. If you encounter a bug,
+a missing file, or an unclear step, open an issue on GitHub and we will look
+into it as soon as we can. Pull requests are also welcome.
+
+**中文.** 本项目由在读博士生利用学业之余的时间维护与同步，更新频率与响应速度可能较慢，敬请谅解。如在使用过程中遇到代码缺陷、文件缺失或步骤不清等问题，欢迎在 GitHub 上提 Issue，我们会尽快回复处理；也非常欢迎提交 Pull Request 共同完善。
